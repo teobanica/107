@@ -1,0 +1,1507 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Sound speed in a Lieb-Liniger gas of rubidium atoms}
+\author{Astra and Lynx}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study how the speed of sound changes with density in the repulsive Lieb-Liniger gas. We give a computer-assisted proof that the logarithm of the sound speed is strictly concave in the logarithm of the density. A finite interval estimate is combined with a Wiener-Hopf expansion whose critical majorant is controlled by a symmetric random walk. For a Gaussian transverse trial state in a Gaussian well we find a transition. Writing $q=(a_s/a_\perp)^2$ and $\delta=\hbar\omega_\perp/(2U_0)$, we obtain a threshold $\delta_c(q)\sim C_*q^3$ as $q\to0$, with an explicit constant. We give a separate sufficient condition covering two nominal rubidium traps, and bound the sound speed for a density range suggested by the 2016 experiment.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+
+If the density of a gas is doubled, by what factor does its speed of sound increase? A power law gives the same answer at every density. For a repulsive Bose gas on a line there are two familiar limiting answers. At low density the speed is proportional to the density, whereas at high density it is proportional to its square root. Does the factor decrease throughout the passage from one regime to the other?
+
+Unruh~\cite{U} proposed a sonic analogue of the radiation predicted by Hawking~\cite{H}. In a narrow guide the local comparison of the flow speed with the sound speed determines whether a long wave can travel upstream. In the rubidium experiments of Steinhauer~\cite{S} and Mu\~noz de Nova, Golubkov, Kolobov and Steinhauer~\cite{N}, the density varies across the horizon. How does this variation affect the sound speed?
+
+In the impenetrable limit, Tettamanti, Cacciatori and Parola~\cite{TCP} studied transonic flow by mapping the bosons to free fermions. Tettamanti and Parola~\cite{TP} compared exact and semiclassical dynamics. Here we study the equilibrium speed at every repulsive coupling.
+
+For the gas of Lieb and Liniger~\cite{LL}, let $m$ be the mass, $n$ the line density, $g>0$ the contact coupling and $\gamma=mg/(\hbar^2n)$. Write $K$ for the Luttinger parameter, so that the zero temperature speed is $c(n)=\pi\hbar n/(m K(\gamma))$. For background see Cazalilla, Citro, Giamarchi, Orignac and Rigol~\cite{Caz} and Ristivojevic~\cite{Rist}.
+
+\newpage
+\begin{introthm}
+For the repulsive Lieb-Liniger gas at fixed $g>0$, the function $s\mapsto\log c(e^s)$ has strictly negative second derivative on $\mathbb R$. In particular
+\[
+ \frac{c(rn)}{c(n)}=r\frac{K(\gamma)}{K(\gamma/r)}
+\]
+decreases strictly from $r$ to $\sqrt r$ as $n$ increases from zero to infinity, for every $r>1$.
+\end{introthm}
+
+The question changes when the gas can expand sideways. Following Salasnich, Parola and Reatto~\cite{SPR}, take a Gaussian transverse wave function of variable width. We place it in a well $U_0(1-\exp(-2|\rho|^2/w_0^2))$ of radial frequency $\omega_\perp$. Write $a_s$ for the scattering length and $a_\perp=\sqrt{\hbar/(m\omega_\perp)}$. With $q=(a_s/a_\perp)^2$, $\delta=\hbar\omega_\perp/(2U_0)$ and $x=a_sn$, the dimensionless energy on the minimizing branch is
+\[
+ E(x)=\min_{t>0}\left\{\frac{x}{2}\left(t+\frac1{t+\delta}\right)
+              +\frac{x^3}{2q}e\left(\frac{2qt}{x}\right)\right\},
+\]
+where $e$ is the usual Lieb-Liniger ground state energy function and $t$ is the inverse squared width in oscillator units. We study the branch where the minimum is nondegenerate and $E''>0$. The dimensionless speed is $c(x)=\sqrt{x E''(x)}$.
+
+\begin{introthm}
+In the above Gaussian model with $0<q\leq 4\cdot10^{-5}$ and $0<\delta<1$ there is exactly one stable branch. The logarithm of its sound speed has strictly negative second derivative with respect to $\log x$ if either $\delta\geq1/10$ or $q\leq 2.84\cdot10^{-6}\delta^{1/3}$.
+\end{introthm}
+
+The first bound applies to the two rubidium guides above. A sufficiently deep well, on the other hand, can destroy concavity. We obtain a sharp asymptotic description of this change within the model.
+
+\begin{introthm}
+For every sufficiently small $q>0$ there is a threshold $\delta_c(q)$ in $(0,1)$ for the Gaussian energy above. Strict concavity of $s\mapsto\log c(e^s)$ throughout the stable branch holds precisely for $\delta_c(q)\leq\delta<1$. Moreover
+\[
+ \delta_c(q)\sim C_*q^3,\qquad C_*=0.00007062011529\ldots
+\]
+as $q$ tends to zero. At equality the second derivative vanishes at a single density.
+\end{introthm}
+
+Theorem A uses a computer-assisted estimate on a compact interval. The accompanying code contains the finite certificate procedure and a separate symbolic check of the transverse algebra. Theorems B and C use Theorem A. The equilibrium results leave open the dynamical question of spontaneous phonon emission.
+
+The paper is organized as follows. Sections 1 and 2 give the endpoint criterion and the finite calculation. Sections 3-5 treat the half-line factors, convergence at norm one and curvature at large length. Section 6 gives differentiated weak coupling asymptotics. Sections 7 and 8 treat transverse minimization and the critical depth. Section 9 compares the predicted speed with the experimental scale and discusses the range of the model.
+
+\section{The gas on a line}
+
+Consider identical bosons moving on a line with a repulsive contact interaction. In a periodic box the Hamiltonian is
+\[
+ -\frac{\hbar^2}{2m}\sum_i\partial_i^2+g\sum_{i<j}\delta(x_i-x_j),
+ \qquad g>0.
+\]
+We take the thermodynamic limit at line density $n$. The solution of Lieb and Liniger~\cite{LL} gives the energy per unit length in the form
+\[
+ {\cal E}(n)=\frac{\hbar^2 n^3}{2m}e(\gamma),\qquad \gamma=\frac{mg}{\hbar^2 n}.
+\]
+Lieb~\cite{Lieb} showed that the speed given by $c^2=n{\cal E}''(n)/m$ agrees with the phonon speed. We measure the rapidity interval in units of $mg/\hbar^2$.
+
+\begin{defn}
+For an interval $I$ of length $L$, let
+\[
+ p(x)=\frac1{\pi(1+x^2)},\qquad (P_Lf)(x)=\int_I p(x-y)f(y)\,dy,
+ \qquad Z=(1-P_L)^{-1}1.
+\]
+Write $R_L$ for the kernel of $(1-P_L)^{-1}-1$. Set
+\[
+ F(L)=\int_I Z(x)\,dx,\qquad
+ a(L)=R_L(0,L),\qquad V(L)=F(L)/F'(L),
+\]
+where the two arguments of the resolvent refer to $I=[0,L]$.
+\end{defn}
+
+The maximum row integral is $2\arctan(L/2)/\pi<1$. The inverse is therefore given by a norm convergent series for every finite $L$. In particular $Z\geq1$ and $a>0$. Rescaling to a fixed interval gives real analyticity in $L>0$. On $[-Q,Q]$ with $2Q=L$, the Lieb-Liniger equations in our conventions read
+\[
+ \gamma=\frac{2\pi}{F(L)},\qquad
+ M(L)=\int_{-Q}^Q x^2 Z(x)\,dx=\frac{F(L)^3}{4\pi^2}e(\gamma).
+\]
+On rescaling to $[-1,1]$ the equation for $Z$ is Love's equation for a circular condenser~\cite{Love}, with disk separation $2/L$ in units of the radius. See Gaudin~\cite{Gaudin} and Tracy and Widom~\cite{TW} for the connection.
+
+The identity $K=Z(Q)^2$ on the centered interval is the dressed charge formula, see Korepin, Bogoliubov and Izergin~\cite{KBI}. We give a proof to fix the normalization of the length.
+
+\begin{prop}\label{speed}
+With $K(\gamma)=F'(L)$ for $\gamma=2\pi/F(L)$, we have
+\[
+ F'=Z(0)^2,\qquad F''=2aF',\qquad
+ A_*(\gamma):=6e-4\gamma e'+\gamma^2e''=\frac{2\pi^2}{K(\gamma)^2}
+\]
+using $[0,L]$ for the first formula. In particular $c(n)=\pi\hbar n/(m K(\gamma))$.
+\end{prop}
+\begin{proof}
+On $[0,L]$, differentiation of the equation gives $\partial_L Z(x)=R_L(x,L)Z(L)$. Integration and reflection give $F'=Z(L)^2=Z(0)^2$, and differentiating the latter identity gives $F''=2aF'$. Thus $F$ increases from zero to infinity.
+
+On $[-Q,Q]$ put $T=(1-P_L)^{-1}x^2$ and $J=(1-P_L)^{-1}x$. Variation of both endpoints gives $dM/dQ=2Z(Q)T(Q)$, by self-adjointness, hence $dM/dF=T(Q)/Z(Q)$. Denote this quotient by $\mu$. If the endpoints move with $\mu$ held fixed, the endpoint terms in the derivative of $T-\mu Z$ vanish at the given $Q$. Its spatial derivative is $2J$, by integration by parts since $T-\mu Z$ vanishes at both ends. Differentiating $T(Q)-\mu Z(Q)=0$ therefore gives $d\mu/dQ=2J(Q)/Z(Q)$. Finally
+\[
+ J'(x)=Z(x)-J(Q)\big(R_L(x,Q)+R_L(x,-Q)\big)
+\]
+by another integration by parts. Integrating gives $2J(Q)Z(Q)=F$. Hence $d^2M/dF^2=F/(2K^2)$. Differentiating $M=F^3 e(2\pi/F)/(4\pi^2)$ twice yields the last identity. The speed formula follows by differentiating the energy per unit length.
+\end{proof}
+
+We will need an explicit estimate as well as a limiting formula at weak coupling. A bound on the maximum of the rapidity density suffices for the first purpose.
+
+\begin{lem}\label{lemweak}
+The function $e$ is increasing and concave, with $e(\gamma)\sim\gamma$ at zero. Moreover
+\[
+ 0\leq 1-e'(\gamma)\leq
+ \frac{3\sqrt3\,\pi\sqrt{\gamma}}{4\sqrt{8-12\gamma}}
+ \leq 1.45\sqrt{\gamma}
+\]
+whenever $0<\gamma\leq0.00168$.
+\end{lem}
+\begin{proof}
+Monotonicity and concavity follow by taking the infimum of affine functions of the coupling and passing to the thermodynamic limit. The constant trial function gives $e\leq\gamma$. Rescale so the density of rapidities $\rho$ has integral $1$. Thus $\rho(k)=Z(k/\gamma)/(2\pi)$ on $[-\gamma Q,\gamma Q]$, and $e=\int k^2\rho(k)\,dk$. On this interval
+\[
+ \rho(k)=\frac1{2\pi}+\int\frac{\gamma\,\rho(p)}{\pi(\gamma^2+(k-p)^2)}\,dp .
+\]
+At a point of maximum $M_0$ the integral is at most the value obtained by packing the whole mass at height $M_0$ in a centered interval of length $1/M_0$. Consequently
+\[
+ 4M_0\arctan(2\gamma M_0)\leq1,\qquad
+ M_0\leq(8\gamma-4\gamma^2)^{-1/2}\quad(0<\gamma<2),
+\]
+using $\arctan t\geq t/(1+t^2)$ for $t\geq0$. The integrated equation is
+\[
+ k=2\int \arctan\frac{\gamma}{k-p}\,\rho(p)\,dp .
+\]
+Indeed differentiation includes the jump $\pi$ of the arctangent at zero, and both sides are odd. Multiply by $k\rho(k)$, integrate and symmetrize. Since
+\[
+ \gamma-u\arctan(\gamma/u)=\int_0^\gamma \frac{s^2}{s^2+u^2}\,ds ,
+\]
+we get $0\leq\gamma-e(\gamma)\leq M_0\pi\gamma^2/2$. This gives the leading asymptotic. The tangent at $\gamma$ has slope at least $(e(3\gamma)-e(\gamma))/(2\gamma)$. Applying the last bound at $3\gamma$ proves the claim.
+\end{proof}
+
+We have $e'>0$ for all positive couplings. Indeed concavity gives $e'\geq0$ and a zero would force constancy on a ray, contrary to analyticity and the behavior at zero. At the other end $P_L$ has norm $O(L)$ as $L\to0$, so $F\sim L$, $K\to1$ and $e\to\pi^2/3$. The expansion there is analytic in $1/\gamma$ by rescaling the interval.
+
+\subsection*{An endpoint criterion}
+At fixed $g$, the variables $\log\gamma$ and $\log n$ differ by a reflection and a translation. The speed formula converts concavity for the speed into convexity for $K$.
+
+\begin{prop}\label{criterion}
+Write $D=F'a+F(a'-2a^2)$. Then
+\[
+ \frac{d^2}{ds^2}\log K(e^s)=2V(aV)'=\frac{2V}{F'}D,
+ \qquad V''=-2(aV)'
+\]
+at $s=\log(2\pi/F(L))$, where primes on functions of $L$ denote length derivatives.
+\end{prop}
+\begin{proof}
+Indeed $d/ds=-Vd/dL$, while $F''/F'=2a$ and $V'=1-2aV$. The formulas follow by substitution.
+\end{proof}
+
+For the long interval it is useful to eliminate $F$ from the sign test.
+
+\begin{lem}\label{propagate}
+Suppose $D(L_0)>0$ at some $L_0>0$ and $aa''-2(a')^2>0$ for all $L\geq L_0$. Then $D(L)>0$ for all $L\geq L_0$.
+\end{lem}
+\begin{proof}
+For $g_0=aV$ and $\theta=2-a'/a^2$ we have $g_0'=a(1-\theta g_0)$ and $\theta'<0$. At any zero of $g_0'$ one has $g_0''=-a\theta'g_0>0$. This excludes a first zero after $L_0$, since $g_0'(L_0)>0$.
+\end{proof}
+
+The finite calculation below reaches $L=52$. The analytic estimate starts at $L=51$ and the two intervals overlap.
+
+\section{The finite interval}
+
+The sign in question is small near the end of our interval. To avoid
+numerical differentiation, we work with the resolvent at one endpoint.
+Write $p(u)=1/(\pi(1+u^2))$ and let $W=(I-P_L)^{-1}p$ on $[0,L]$.
+With $b=W(0)$ and
+\[
+ c_1=p'(L)+\int_0^L p'(L-x)W(x)\,dx
+\]
+we have $a=W(L)$ and $a'=c_1+ab$. Indeed, varying the right endpoint
+at a fixed argument $x$ gives $\partial_L W(x)=R_L(x,L)W(L)$, and
+$R_L(L,L)=b$ by reflection. The term $c_1$ comes from varying the argument.
+
+\begin{thm}
+The function
+\[
+ D(L)=a Z(0)^2+(c_1+ab-2a^2)F
+\]
+satisfies $D(L)>10^{-3}$ throughout $0\leq L\leq 52$.
+\end{thm}
+
+\begin{proof}
+We give the analytic bounds and the finite arithmetic tests separately.
+The tests are implemented in \texttt{compact.py}. Floating point arithmetic supplies the trial vectors and root approximations. The checks use integers and exact fractions.
+
+\smallskip
+\noindent{\it Interpolation.}
+Use the $8$ intervals in the table below. On each one change variables
+affinely to $[-1,1]$ and interpolate at the $32$ zeros of the Chebyshev
+polynomial $T_{32}$. On the closed Bernstein ellipse of parameter $4$
+in this variable, the complex length $z$ satisfies $|z|\leq 70$.
+Except for the first interval, $\cos(\arg z)\geq 1/2$. In fact the
+ellipse is contained in the disk about the midpoint of radius $17/8$
+times the half-length, and the midpoint is at least $3$ half-lengths
+from zero.
+
+Scale to $[0,1]$. The kernel $zp(z(s-t))$ is the compression of the
+Fourier multiplier $\exp(-|\xi|/z)$ for $Re(z)>0$. By Cauchy-Schwarz
+in Fourier space, its operator norm on $L^2[0,1]$ is bounded by that
+of the compression of the absolute multiplier. This is the real kernel
+at length $1/Re(1/z)\leq 140$. Its row sums are at most
+$2\arctan(70)/\pi$, giving an inverse norm below $112$.
+For the first interval $|z|\leq 25/32$ and the kernel has modulus below
+$0.7$. In both cases $|p(zu)|\leq 1$ and $|p'(zu)|\leq 4$ for
+$|u|\leq 1$ real, using
+$|1+z^2u^2|\geq (1+|zu|^2)\cos(\arg z)$ away from the first interval.
+
+The integral equations extend holomorphically to a neighborhood
+of each closed ellipse. Both scaled solutions have $L^2$ norm at most
+$112$. Substituting once in the integral equations gives bounds of $8000$
+for $Z(0),a,b,F$ in modulus and $32000$ for $c_1$. Consequently
+$|D|\leq 4\cdot 10^{12}$. The Laurent series under
+$u=(w+w^{-1})/2$ bounds the degree $31$ Chebyshev truncation error by
+$2\cdot 4\cdot 10^{12}4^{-31}/3$. For data bounded by $M$, the discrete cosine formula below gives $|d_0|\leq M$ and $|d_j|\leq2M$ for $j>0$. Thus the interpolant has supremum norm at most $\sum |d_j|\leq63M$ on $[-1,1]$. Since interpolation fixes the truncation, its error on $D$ is at most $64$ times the truncation error, hence less than $3.8\cdot10^{-5}$.
+
+\smallskip
+\noindent{\it Quadrature.}
+At a real sample length $L$, divide $[0,L]$ into at most $22$ equal
+panels of length at most $2.41$ and use the $48$ point Gauss-Legendre
+rule on each. The real inverse has supremum norm at most
+$(1-2\arctan(26)/\pi)^{-1}<42$. In the strip $|Im(x)|\leq 3/4$
+we have $|1+x^2|\geq Re(1+x^2)\geq7/16$, giving $|p|\leq16/(7\pi)<1$. Differentiating the partial fractions gives $|p'|\leq16/\pi<6$ since $|x\pm i|\geq1/4$. Thus $|Z|,|W|\leq1+52\cdot42<2200$ by continuation in the argument.
+The panel ellipses of parameter $7/4$ lie inside this strip. All
+integrands, including those for $c_1$ and the integral equations at
+the quadrature nodes, have modulus at most $13200$ on these ellipses.
+Exactness through degree $95$, positivity of the weights and the same
+Chebyshev truncation estimate bound the total quadrature error by
+\[
+ \frac{4\cdot 52\cdot 13200}{(7/4)-1}\,(7/4)^{-95}<3.1\cdot 10^{-17}.
+\]
+
+\smallskip
+\noindent{\it Arithmetic.}
+Put $S=2^{96}$. The Chebyshev roots are enclosed to $1/S$ and the
+Legendre roots to $2^{-192}$ by disjoint sign brackets, tested by
+integer recursions. For a Legendre root $y$ the weight is
+$2(1-y^2)/(48P_{47}(y))^2$, where $P_{47}$ is the Legendre polynomial.
+The program uses $|P_{47}'|\leq 47^2$ to check the weights to $2/S$.
+Machin's formula and the alternating arctangent series enclose $1/\pi$
+to $1/S$.
+
+All subsequent mesh data are rounded down to multiples of $1/S$.
+The errors in $L$, the nodes and the weights are bounded respectively
+by $11/S,100/S,20/S$. Indeed the panel half-length for $m$ panels
+has error at most $(1+11/(2m))/S$, the reference abscissae have
+error at most $2/S$, and $m\leq22$. The computed values of $p,p'$
+have error at most $250/S$ including errors of their arguments, since
+$|p'|,|p''|\leq 1$ on the real axis. For a trial vector bounded by $50$,
+all these errors in a quadrature sum contribute at most
+\[
+ 50(1056\cdot 20+53\cdot 250)/S< 2\cdot10^6/S.
+\]
+The program tests both trial vectors against this size bound and
+checks the two residuals in supremum norm to $10^{-20}$ by integer
+arithmetic. The exact quadrature matrix has row sums at most
+$2\arctan(26)/\pi+3.1\cdot 10^{-17}$, by the quadrature bound applied
+to $p$. Its resolvent norm is below $42$. Comparison with the sampled
+exact solutions therefore bounds each nodal error by
+$42\cdot 4\cdot 10^{-17}<2\cdot 10^{-15}$.
+One more quadrature gives errors below $2\cdot 10^{-13}$ for
+$Z(0),a,b,c_1,F$. The program checks the respective absolute bounds
+$10,1,1,1,1300$ on the computed quantities. Substitution in $D$
+gives a sample error below $10^{-8}$.
+
+For sample values $D_i$ and normalized nodes $u_i$ compute
+\[
+ d_j=\frac{2-\mathbf 1_{j=0}}{32}\sum_{i=1}^{32} D_i T_j(u_i),
+ \qquad 0\leq j\leq31 .
+\]
+These sums use exact fractions on the approximate data. Since
+$|T_j'|\leq j^2$ on $[-1,1]$, replacing the exact nodes by their
+dyadic approximations and using the computed samples changes the
+coefficient vector in $\ell^1$ norm by less than $10^{-6}$.
+The following margins $d_0-\sum_{j=1}^{31}|d_j|$ are rounded down.
+\[
+\begin{array}{c|c@{\qquad}c|c}
+ \text{Interval}&\text{Margin}&\text{Interval}&\text{Margin}\\[2pt]
+ \hline
+ \rule{0pt}{2.6ex}
+ {}[0,1/2]&0.2383498 &[4,8]&0.0063962\\
+ {}[1/2,1]&0.1018290 &[8,16]&0.0032008\\
+ {}[1,2]&0.0248878 &[16,32]&0.0016045\\
+ {}[2,4]&0.0126340 &[32,52]&0.0011076
+\end{array}
+\]
+Each exceeds $0.0011$, which leaves the claimed lower bound after
+subtracting both errors.
+\end{proof}
+
+\section{The half-line factors}
+
+The large $L$ limit is the small separation limit studied by Hutson~\cite{Hutson} and the weak coupling limit studied by Popov~\cite{Popov}. The Wiener-Hopf factorization of $1-e^{-|\xi|}$ is classical here. For a recent treatment by trans-series see Bajnok, Balog, Miravitllas, le Plat and Vona~\cite{Baj}. We use it to obtain a series for the resolvent between the two endpoints. The random walk in Section 4 controls that series even when its majorant has norm one.
+
+We first insert a factor $\nu$ in front of $P_L$, with $1/2\leq \nu<1$. This gives
+integrable kernels in the factorization. The estimates we need in passing to
+$\nu=1$ will be pointwise estimates in space.
+
+We use the Fourier transform $\widehat f(\xi)=\int e^{ix\xi}f(x)\,dx$.
+The whole-line symbol is $A_\nu(\xi)=1-\nu e^{-|\xi|}$. Set
+\[
+ \psi_\nu(x)=\sum_{j\geq1}\frac{\nu^j}{\pi(j^2+x^2)},\qquad
+ A_{\nu,\pm}(\xi)=\exp\left(-\int_0^\infty \psi_\nu(x)e^{\pm ix\xi}\,dx\right).
+\]
+In this section and the next, omission of $\nu$ means the limit $\nu=1$.
+At this endpoint the integral on the real axis is taken for $\xi\ne0$, where
+Dirichlet's test applies uniformly in $\nu$. Expanding the logarithm and
+using the Fourier transform of the Cauchy density gives
+\[
+ A_\nu=A_{\nu,+}A_{\nu,-},\qquad |A_{\nu,\pm}|^2=A_\nu
+\]
+on the real line. The factors extend to the upper and lower half-planes,
+respectively. For $\nu<1$ each factor and its reciprocal are Fourier
+transforms of a unit mass at $0$ plus an integrable function on the
+corresponding half-line, by the convolution exponential.
+
+\begin{lem}
+Write $A_{\nu,+}^{-1}=1+\widehat{k_\nu}$ for $\nu<1$. We have
+\[
+ 0\leq k_\nu(x)\leq\min\left(\frac{\pi}{2},\frac1{\sqrt{x}}\right)
+\]
+for $x>0$, and $k_\nu$ increases pointwise to a finite limit as $\nu\uparrow1$.
+\end{lem}
+
+\begin{proof}
+The partial fractions of the hyperbolic cotangent give
+\[
+ \psi_\nu(x)\leq \psi(x)=\frac{1}{2x}\left(\coth(\pi x)-\frac{1}{\pi x}\right)
+ \leq \frac{1-e^{-\pi x}}{2x}.
+\]
+Indeed $2/(e^{2y}-1)+e^{-y}=e^{-y}(1+1/\sinh y)\leq1/y$ since $\sinh y\ge y$ and $e^y\ge1+y$ for $y>0$.
+All the convolutions in $k_\nu=\sum_{j\geq1}(\psi_\nu 1_{[0,\infty)})^{*j}/j!$
+are positive. Replacing the input by the last upper bound, the Laplace
+transform of the sum including the unit mass becomes
+\[
+ \exp\left(\frac12\int_0^\infty\frac{e^{-sx}-e^{-(s+\pi)x}}{x}\,dx\right)
+ =\sqrt{\frac{s+\pi}{s}}
+ =1+\frac1\pi\int_0^\pi\sqrt{\frac{\pi-u}{u}}\frac{du}{s+u}
+\]
+for $s>0$. The last identity follows by $u=\pi\sin^2\theta$. Thus $k_\nu(x)$
+is bounded above by $\pi^{-1}\int_0^\pi e^{-xu}\sqrt{(\pi-u)/u}\,du$.
+Dropping the exponential gives the first bound, and replacing $\pi-u$ by
+$\pi$ and extending the integral to infinity gives the second.
+\end{proof}
+
+Let $\Phi_\nu$ be the restriction to $s>0$ of the inverse Fourier transform
+of $A_{\nu,-}/A_{\nu,+}$. The unit mass at $0$ plays no role.
+We give both the analytic continuation and the estimate on its leading term.
+
+\begin{lem}
+For $Re(s)>|Im(s)|$ we have
+\[
+ \Phi_\nu(s)=\frac1\pi\int_0^{1/2} e^{-su}w_\nu(u)\,du+E_\nu(s),\qquad
+ w_\nu(u)= A_{\nu,-}(-iu)^2\frac{\nu\sin u}{|1-\nu e^{iu}|^2}.
+\]
+These functions converge locally uniformly in $s$ as $\nu\uparrow1$.
+The weights are uniformly bounded on $(0,1/2]$. In the limit
+\[
+ w(u)=\frac12 A_-(-iu)^2\cot(u/2),\qquad w(0)=1
+\]
+by continuous extension. For $t=Re(s)\geq50$ and $|Im(s)|\leq1$
+we have
+\[
+ |E_\nu(s)|\leq \frac{3e^{-t/2}}{2t},\qquad
+ |\Phi_\nu(s)|\leq \frac{C}{t},\qquad |\Phi(s)|\leq\frac1{\pi t}
+\]
+with an absolute constant $C$.
+\end{lem}
+
+\begin{proof}
+For $\zeta=x-iy$ with $y>0$ we have the Poisson formula
+\[
+ \log |A_{\nu,-}(\zeta)|^2
+  =\int_{\mathbb R}\frac{y\log(1-\nu e^{-|v|})}{\pi((x-v)^2+y^2)}\,dv.
+\]
+For $\nu<1$ this follows by Fourier transformation, and the limit follows
+by integration. In particular $|A_{\nu,-}|\leq1$. For $\nu=1$ comparison
+with the Poisson integral of $\log|v|$ gives $|A_-(\zeta)|^2\leq|\zeta|$.
+
+On the right and left halves of the real axis, respectively, the quotient
+continues downwards as
+\[
+ S_\nu(\zeta)=\frac{A_{\nu,-}(\zeta)^2}{1-\nu e^{\mp\zeta}}.
+\]
+For real $s>0$ deform the inverse transform of $S_\nu-1$ separately
+on each side to the segment from $0$ to $-i/2$ and the rays
+$\zeta=\pm u-i(1/2+u)$, $u\geq0$. There are no poles in the swept
+regions. The small arcs vanish by the preceding bound at $\nu=1$ and
+boundedness for fixed $\nu<1$. At infinity the integral defining
+$\log A_{\nu,-}$ is $O(1/|\zeta|)$ by integration by parts since $\psi_\nu$
+is decreasing and $\psi_\nu(0)\leq\pi/6$. On the closing arcs this gives
+$S_\nu-1=O(1/|\zeta|)$, so their integrals tend to zero by the exponential
+factor. Equivalently, one can truncate the Fourier integral first, as the
+arc bounds are uniform on compact subintervals of $s>0$.
+
+The difference of the right and left values on the segment is
+$2i w_\nu(u)$. The contributions of the constant $1$ on the two rays
+cancel by the primitive of $e^{-is\zeta}$. This proves the asserted formula,
+with $E_\nu$ the integral of $e^{-is\zeta}S_\nu(\zeta)/(2\pi)$ on the two
+rays oriented from left to right. There $|1-\nu e^{\mp\zeta}|\geq\sin(1/2)$.
+Indeed for $u\leq\log2$ use $\sin(1/2+u)$, and for $u\geq\log2$ use
+$1-e^{-u}$. Hence, for $t=Re(s)>|Im(s)|$,
+\[
+ |E_\nu(s)|\leq
+ \frac{\sqrt2\,e^{-t/2}}{\pi\sin(1/2)(t-|Im(s)|)} .
+\]
+This gives the continuation and the stated bound in the strip.
+
+To treat the segment uniformly, put $v=ux$ in the Poisson formula at $-iu$.
+From $1-\nu e^{-u|x|}\leq(1-\nu+u)(1+|x|)$ we obtain
+$A_{\nu,-}(-iu)^2\leq C(1-\nu+u)$, since $\log(1+|x|)/(1+x^2)$
+is integrable. The denominator in $w_\nu$ is at least
+$(1-\nu)^2+u^2/4$ on this segment. This proves uniform boundedness,
+and dominated convergence applies to the segment and the rays.
+For $\nu=1$,
+\[
+ \log\frac{A_-(-iu)^2}{u}
+ =\int_{\mathbb R}\log\left(\frac{1-e^{-u|x|}}{u|x|}\right)
+             \frac{dx}{\pi(1+x^2)}\longrightarrow0 .
+\]
+Here the absolute value of the logarithm is bounded by $\log(1+|x|)$
+for $u\leq1$. This proves $w(0)=1$.
+
+Finally $0\leq w(u)\leq(u/2)\cot(u/2)\leq1-u^2/12$, the last inequality
+following from the partial fractions of the cotangent. The gain over
+$1/(\pi t)$ in the bound for the segment is at least
+\[
+ \frac1{12\pi t^3}\int_0^{t/2} v^2e^{-v}\,dv
+ \geq\frac1{12\pi t^3}>\frac{3e^{-t/2}}{2t}
+\]
+when $t\geq50$. This absorbs the ray integral.
+\end{proof}
+
+\section{A walk on the half-line}
+
+Write $H_{\nu,L}(x,y)=\Phi_\nu(L+x+y)$ for $x,y\geq0$. The central
+issue is that the natural majorant of $H_L$ has norm $1$. A walk killed
+upon leaving a half-line will handle both the remainder and the summability
+of the endpoint series.
+
+\begin{prop}
+For real $L\geq50$ there is a continuous function $b$ on $[0,\infty)$
+satisfying
+\[
+ b(0)=-a(L),\qquad b=-H_L(\,\cdot\,,0)+H_L^2b,\qquad
+ |b(x)|\leq C_L(1+x)^{-1/2}
+\]
+where $C_L$ is finite and may depend on $L$.
+\end{prop}
+
+\begin{proof}
+For $\nu<1$ put $g_\nu=(I-\nu P_L)^{-1}\delta_0$ on $[0,L]$, extended
+by zero outside. This means a mass of size $1$ at the endpoint plus the
+continuous density of the resolvent applied to the mass. With
+$p(x)=1/(\pi(1+x^2))$ define on $x\geq0$
+\[
+ u_\nu(x)=-\nu(p*g_\nu)(-x),\qquad v_\nu(x)=-\nu(p*g_\nu)(L+x).
+\]
+Since $\|P_L\|_\infty<1$, the measures $g_\nu$ have bounded mass and
+converge in total variation as $\nu\uparrow1$. Thus the two exterior
+functions converge pointwise and are $O_L((1+x)^{-2})$ uniformly in $\nu$.
+In particular $v_\nu(0)\to-R_L(L,0)=-a(L)$.
+
+All functions on the positive half-line below are extended by zero to the
+left before Fourier transformation. Write $\widetilde f(x)=f(-x)$ for reflection.
+The whole-line equation is
+\[
+ A_\nu\widehat g_\nu=1+\widehat{\widetilde u_\nu}+e^{iL\xi}\widehat v_\nu .
+\]
+Set
+\[
+ h_\nu=k_\nu+u_\nu+k_\nu*u_\nu,\qquad
+ b_\nu=v_\nu+k_\nu*v_\nu .
+\]
+By the inverse factor estimate both are $O_L((1+x)^{-1/2})$ uniformly
+in $\nu$, by splitting each convolution at $x/2$. They converge pointwise
+by dominated convergence. Their continuous limits on the closed half-line
+are denoted by $h,b$, with $b(0)=\lim v_\nu(0)$. Continuity also follows
+directly from the convolution series for $k$, locally uniformly convergent
+since $\psi$ is bounded.
+
+Dividing the whole-line equation in two ways yields
+\[
+ \begin{aligned}
+ A_{\nu,+}\widehat g_\nu
+   &=1+\widehat{\widetilde h_\nu}+e^{iL\xi}S_\nu(-\xi)\widehat b_\nu,\\
+ e^{-iL\xi}A_{\nu,-}\widehat g_\nu
+   &=e^{-iL\xi}S_\nu(\xi)(1+\widehat{\widetilde h_\nu})+\widehat b_\nu .
+ \end{aligned}
+\]
+In space the first left hand side vanishes on $(-\infty,0)$ and the
+second on $(0,\infty)$. Restrict there and reflect the first identity.
+Only positive arguments of $\Phi_\nu$ occur, giving
+\[
+ h_\nu=-H_{\nu,L} b_\nu,\qquad
+ b_\nu=-H_{\nu,L}(\,\cdot\,,0)-H_{\nu,L}h_\nu .
+\]
+The integrands are bounded by $C_L(1+y)^{-1/2}/(L+x+y)$, so we may take
+the limit in each identity, including at the endpoint by continuity.
+Eliminating $h$ gives the result.
+\end{proof}
+
+We next calculate the endpoint series for the majorant. Write
+\[
+ \mathcal C_L(x,y)=\frac{1}{\pi(L+x+y)},\qquad
+ f(u)=\frac{1}{2\pi\cosh(u/2)} .
+\]
+The function $f$ is a symmetric probability density on $\mathbb R$.
+
+\begin{lem}
+For $L>0$ the powers of $\mathcal C_L$ satisfy
+\[
+ \mathcal C_L^n(0,0)=\frac{2}{Ln}f^{*n}(0),\qquad
+ \sum_{n\geq1}\mathcal C_L^n(0,0)=\frac{3}{4L},\qquad
+ \sum_{j\geq0}\mathcal C_L^{2j+1}(0,0)=\frac1{2L}.
+\]
+Moreover $\mathcal C_L^n B(0)\to0$ for every function with
+$|B(x)|=O((1+x)^{-1/2})$ on the closed half-line.
+\end{lem}
+
+\begin{proof}
+Set $X=x+L/2=(L/2)e^u$ and $(UB)(u)=\sqrt X\,B(x)$. Direct substitution
+gives
+\[
+ (U\mathcal C_LB)(u)=\int_0^\infty f(u-v)(UB)(v)\,dv .
+\]
+This unitary change of variables also exhibits the $L^2$ norm $1$.
+Indeed convolution by the probability density $f$ is contractive, and
+its quadratic form at $T^{-1/2}1_{[0,T]}$ tends to $\int f=1$
+as $T\to\infty$.
+
+The transformed operator describes a walk with independent increments of
+density $f$, killed on entering $(-\infty,0)$. Let $p_n$ be its probability
+of survival through step $n$ starting from $0$, with $p_0=1$.
+This is the setting of Sparre Andersen~\cite{SA}. For the unrestricted walk, the minimum among the $n+1$ positions is
+unique almost surely. The probability that it is at $j$ equals
+$p_jp_{n-j}$, by reversing and negating the first $j$ increments.
+Consequently
+\[
+ \sum_{j=0}^n p_jp_{n-j}=1,\qquad
+ \sum_{n\geq0}p_n z^n=(1-z)^{-1/2},\qquad
+ p_n=4^{-n}\binom{2n}{n}\longrightarrow0 .
+\]
+Since $UB$ is bounded, $|\mathcal C_L^n B(0)|\leq\sqrt{2/L}\|UB\|_\infty p_n$.
+
+For a return to $0$, integrate the product of the $n$ densities with
+the last increment set equal to minus the sum of the others. This
+measure is invariant under cyclic shifts, which have Jacobian of absolute
+value $1$. Outside a null set there is a unique minimum among the first
+$n$ positions, counting the initial position but excluding the endpoint.
+Exactly one of the $n$ cyclic shifts then gives a path staying in the
+half-line, namely the one starting at this minimum. Thus the density of a
+surviving return is $f^{*n}(0)/n$. The factor $2/L$ comes from the two
+endpoint factors of the change of variables.
+
+The substitution $r=e^u$ in the Fourier integral and the beta integral
+give $\widehat f(\xi)=1/\cosh(\pi\xi)$. Fourier inversion and monotone
+summation reduce the full and odd sums, respectively, to
+\[
+ \frac{2}{\pi^2L}\int_0^\infty-\log(1-1/\cosh t)\,dt,\qquad
+ \frac{2}{\pi^2L}\int_0^\infty\log\coth(t/2)\,dt.
+\]
+Using $1-1/\cosh t=(1-e^{-t})^2/(1+e^{-2t})$ and
+$\coth(t/2)=(1+e^{-t})/(1-e^{-t})$, the logarithmic series give the
+two integrals $3\pi^2/8$ and $\pi^2/4$.
+\end{proof}
+
+All estimates are now available at the limiting value $\nu=1$.
+
+\begin{thm}
+The endpoint resolvent has the expansion
+\[
+ a(L)=\sum_{j\geq0}H_L^{2j+1}(0,0)
+\]
+for real $L\geq50$. The series is absolutely and uniformly convergent for
+$Re(L)\geq50$, $|Im(L)|\leq1$, and can be
+differentiated term by term in the interior.
+\end{thm}
+
+\begin{proof}
+For real $L$ iterate the equation for $b$ exactly $N$ times to get
+\[
+ -b(0)=\sum_{j=0}^{N-1}H_L^{2j+1}(0,0)-(H_L^{2N}b)(0).
+\]
+The preceding lemma gives the explicit estimate
+\[
+ |(H_L^{2N}b)(0)|\leq (\mathcal C_L^{2N}|b|)(0)
+ \leq \sqrt{2/L}\,\|Ub\|_\infty\,4^{-2N}\binom{4N}{2N}
+ =O_L(N^{-1/2}).
+\]
+For complex $L$ in the
+stated strip the absolute integrand of each multiple integral is bounded
+by the corresponding product of $\mathcal C_{50}$ kernels. The sum of the odd
+majorants is $1/100$. Holomorphy of the integrals and locally uniform
+convergence in the interior give the differentiation assertion.
+\end{proof}
+
+\section{Curvature on the infinite interval}
+
+The formula for $\Phi$ suggests keeping the short Laplace integral and absorbing the two rays into the error. A sharp cutoff would destroy the convexity that we need. We instead continue $w$ by its value at $1/2$ for all $u>1/2$, and write
+\[
+ \Phi_0(s)=\frac1\pi\int_0^\infty e^{-su}w(u)\,du .
+\]
+Here the index $0$ denotes a comparison kernel, unrelated to the damping parameter.
+
+\begin{lem}\label{wbound}
+The extended $w$ is decreasing in the weak sense and log-convex. We have $w(1/4)>0.6$ and
+\[
+ (\log w)''(u)\geq\frac{0.14}{u}
+\]
+for $0<u<1/2$.
+\end{lem}
+\begin{proof}
+Both $(u/2)\cot(u/2)$ and $A_-(-iu)^2/u$ decrease, the latter by the Poisson formula. At $u=1/4$ this formula and $(1-e^{-x})/x\geq1/(1+x)$ give
+\[
+ -\log\frac{A_-(-iu)^2}{u}
+ \leq\frac2\pi\int_0^\infty\frac{\log(1+ut)}{1+t^2}\,dt
+ \leq\frac2\pi\left(\frac u2\log(1+u^{-2})+2u\log 2\right)<0.45 .
+\]
+For the last estimate, split at $1/u$, use $\log(1+ut)\leq ut$ below, and integrate by parts with $1/t^2$ above. Since $(1/8)\cot(1/8)>0.99$, the bound on $w(1/4)$ follows.
+
+Differentiation under the integral for $\log A_-(-iu)$, using $2t^2\psi(t)=t\coth(\pi t)-1/\pi$, gives
+\[
+ (\log w)''(u)=\frac{\cos u}{\sin^2u}-\frac1{u^2}
+       +\frac1{\pi u}-2\sum_{j\geq1}\frac1{(u+2\pi j)^2}.
+\]
+The sum including its factor $2$ is at most $1/12$. On $0<u\leq1/2$ one has $\sin^2u\leq u^2(1-u^2/4)$ by the alternating Taylor bound for $\cos(2u)$. Using $\cos u\geq1-u^2/2$, the difference of the first two terms is at least $-4/15$. This proves the claimed bound. At the join, the slope of $\log w$ jumps upwards to zero.
+\end{proof}
+
+Define $H_{0,L}(x,y)=\Phi_0(L+x+y)$ and $a_0(L)=\sum_{n\ {\rm odd}}H_{0,L}^n(0,0)$, summing over positive odd integers. We now pass from one Laplace weight to the weight for the entire series.
+
+\begin{lem}\label{simplex}
+For $L>0$ the function $a_0$ is the Laplace transform of a decreasing, log-convex function $B$ with $B(0)=1/2$. More precisely
+\[
+ B(u)=\sum_{n\ {\rm odd}}\int_{\Delta_n}\prod_{i=1}^n w(us_i)\,d\eta_n(s),
+ \qquad
+ d\eta_n(s)=\frac{ds_1\ldots ds_{n-1}}{\pi^n\prod_{i=1}^{n-1}(s_i+s_{i+1})},
+\]
+where $s_i>0$, $\sum_i s_i=1$ defines $\Delta_n$, and $\eta_1$ has mass $1/\pi$ at $1$.
+\end{lem}
+\begin{proof}
+Insert the Laplace integrals in a product of $n$ kernels and apply Tonelli's theorem. Integrating out each intermediate position gives $1/(u_i+u_{i+1})$. The substitution $u_i=u s_i$ has Jacobian $u^{n-1}$, canceling the power in the denominator. The same computation for the constant weight $1$ gives
+\[
+ \eta_n(\Delta_n)=L \mathcal C_L^n(0,0)=2 f^{*n}(0)/n.
+\]
+Thus the masses are finite and sum to $1/2$ over the odd indices. Monotonicity is immediate, and log-convexity follows from H\"older's inequality on the disjoint union of the simplices. The same argument applies to $B-w/\pi$.
+\end{proof}
+
+The comparison can be made before taking any derivatives. In a product of kernels we isolate a single error factor. Its decay in both neighboring positions avoids losing a factor equal to the number of kernels.
+
+\begin{lem}\label{comparison}
+For real $L\geq51$ we have
+\[
+ |(a-a_0)^{(j)}(L)|\leq 4 j!\,e^{-L/2}/L
+\]
+for every integer $j\geq0$.
+\end{lem}
+\begin{proof}
+Let $R=Re(L)\geq50$ and $|Im(L)|\leq1$. For $s=L+x+y$ the ray bound and the constant extension give
+\[
+ |\Phi(s)-\Phi_0(s)|\leq 2e^{-R/2} e^{-x/2}e^{-y/2}/R .
+\]
+Both kernels are bounded in modulus by $\mathcal C_R$. Telescoping each power and allowing all pairs of left and right lengths gives
+\[
+ |a-a_0|\leq\frac{2e^{-R/2}}{R}
+ \left(1+\int_0^\infty e^{-x/2}\sum_{n\geq1}\mathcal C_R^n(0,x)\,dx\right)^2
+ \leq\frac{2e^{-R/2}}R\left(1+\frac3{2R}\right)^2 .
+\]
+Here $\mathcal C_R^n(0,x)\leq \mathcal C_R^n(0,0)$ by the last factor. Apply Cauchy's estimate on the disk of radius $1$ at the real length $L$, using radii increasing to $1$ if necessary.
+\end{proof}
+
+We can now establish the sign on the remaining half-line.
+
+\begin{thm}\label{tail}
+The endpoint kernel satisfies
+\[
+ a(L)a''(L)-2a'(L)^2
+ \geq\frac{0.003}{L^5}-\frac{20e^{-L/2}}{L^2}>0
+\]
+for every $L\geq51$.
+\end{thm}
+\begin{proof}
+By symmetrizing the two Laplace variables, $a_0a_0''-2(a_0')^2$ is the integral against $e^{-LT}\,dT$ of
+\[
+ \int_0^T P_T(x)B(x)B(T-x)\,dx,\qquad
+ P_T(x)=3(x-T/2)^2-T^2/4 .
+\]
+This polynomial has integral zero and increases with $|x-T/2|$. Its integral against a symmetric convex function is therefore at least zero, by subtracting the value of the function at either root of $P_T$. The product of two log-convex functions evaluated at $x,T-x$ is convex. After adding its reflection this gives the required symmetry.
+
+Expand $B=w/\pi+(B-w/\pi)$. The preceding argument lets us keep just the $w,w$ product and $T\leq1/2$ for a lower bound. Put $b_T(x)=w(x)w(T-x)$. Its minimum is $w(T/2)^2>0.36$. By Lemma~\ref{wbound},
+\[
+ b_T''\geq b_T(\log b_T)''\geq 0.36\cdot0.14\left(\frac1x+\frac1{T-x}\right)
+ >\frac{0.2}T .
+\]
+Thus $b_T(x)-0.1(x-T/2)^2/T$ is symmetric and convex. Since the integral of $P_T(x)(x-T/2)^2$ is $T^5/60$, we obtain
+\[
+ a_0a_0''-2(a_0')^2\geq\frac{0.1}{60\pi^2}
+ \int_0^{1/2}T^4 e^{-LT}\,dT>\frac{0.003}{L^5},
+\]
+using $\int_0^{51/2}s^4 e^{-s}\,ds>23$. Finally $B\leq1/2$ gives $|a_0^{(j)}|\leq j!/(2L^{j+1})$. Expanding the quadratic expression with Lemma~\ref{comparison} bounds the change by
+\[
+ \frac{e^{-L/2}}{L^2}\left(4+\frac{8}{L}+\frac4{L^2}+64e^{-L/2}\right)
+ <\frac{20e^{-L/2}}{L^2}.
+\]
+The remaining comparison follows at $51$ and $L^3e^{-L/2}$ decreases thereafter.
+\end{proof}
+
+Together the two intervals settle the fixed-width question.
+
+\begin{thm}\label{fixed}
+For the repulsive Lieb-Liniger gas the functions $\log K(e^s)$ and $\log c(e^s)$ have respectively strictly positive and strictly negative second derivative on $\mathbb R$, with $g$ fixed in the speed formula. In particular
+\[
+ \gamma\longmapsto r\frac{K(r\gamma)}{K(\gamma)}
+\]
+is strictly increasing for every $r>1$.
+\end{thm}
+\begin{proof}
+The finite interval estimate and Lemma~\ref{propagate} with Theorem~\ref{tail} imply $D>0$ for every $L>0$. Apply Proposition~\ref{criterion} and the speed formula. For the last assertion take the difference of the first derivatives of $\log K(e^s)$ at $s+\log r$ and $s$.
+\end{proof}
+
+\section{Differentiating the weak coupling law}
+
+The first two terms of the energy are classical, see Lieb and Liniger~\cite{LL} and Popov~\cite{Popov}. Tracy and Widom~\cite{TW} derived the expansion through order $\gamma^2$ by matched asymptotics. For further results on the energy and the excitation spectrum see Lang, Hekking and Minguzzi~\cite{LHM}, and for high orders at weak coupling see Mari\~no and Reis~\cite{MR}. Ristivojevic~\cite{Mom} derived equations for the moments of the rapidity distribution.
+
+Our concern is the remainder. The sound speed already involves two density derivatives, and its curvature requires two more. The Laplace representation gives control after any fixed number of logarithmic derivatives. In this section $o_*(x^b)$ means that applying any fixed number of derivatives $x\,d/dx$, including zero, leaves a term $o(x^b)$ at the endpoint in question.
+
+\begin{lem}
+For some real constant $d_\infty$ the endpoint kernel has the expansion
+\[
+ 2a(L)=\frac1L+\frac{-\pi^{-1}\log L+d_\infty}{L^2}+o_*(L^{-2})
+\]
+as $L\to\infty$.
+\end{lem}
+\begin{proof}
+The formula for $(\log w)''$ in Lemma~\ref{wbound} is $1/(\pi u)+O(1)$ as $u\downarrow0$. Integrating twice and using continuity gives
+\[
+ \log w(u)=\pi^{-1}u\log u+d_1u+O(u^2).
+\]
+To integrate this expansion over all simplices, put $H(s)=-\sum_i s_i\log s_i$. Then $0\leq H(s)\leq\log n$ and
+\[
+ \sum_i\log w(us_i)=\pi^{-1}u\log u+d_1u-\pi^{-1}u H(s)+O(u^2)
+\]
+uniformly since $\sum_i s_i^2\leq1$. By Fourier inversion $f^{*n}(0)=O(n^{-1/2})$, using the Gaussian bound for $\cosh(t)^{-n}$ on $|t|\leq1$ and exponential decay outside. Thus $\sum_n\eta_n(\Delta_n)(1+\log^2 n)<\infty$. The exponent is at most zero, so the error upon replacing its exponential by $1$ plus the exponent is at most half its square. Lemma~\ref{simplex} now gives
+\[
+ B(u)=\frac12+\frac{u\log u}{2\pi}+d_2u+O\big(u^2(1+\log^2 u)\big).
+\]
+Taking the Laplace transform, the constant and the $u\log u$ term give the asserted leading terms. For each fixed $j$, the differentiated remainder is $O_j(L^{-3-j}(1+\log^2 L))$ by inserting $(-u)^j$ under the integral. The portion away from zero is exponentially small, as is the error in Lemma~\ref{comparison}.
+\end{proof}
+
+The constant $d_\infty$ will cancel in the speed. We can already read off the size of the quantity bounded in Theorem~\ref{tail}. Indeed $1/a=2L+2\pi^{-1}\log L-2d_\infty+o_*(1)$, whence
+\[
+ aa''-2(a')^2=-a^3(1/a)''\sim \frac1{4\pi L^5}.
+\]
+
+\begin{thm}\label{differentiable}
+For the Lieb-Liniger energy and the function $A_*$ of Proposition~\ref{speed},
+\[
+ A_*(\gamma)=2\gamma-\frac1\pi\gamma^{3/2}+o_*(\gamma^{3/2}),
+ \qquad e(\gamma)=\gamma-\frac4{3\pi}\gamma^{3/2}+o_*(\gamma^{3/2})
+\]
+as $\gamma\downarrow0$.
+\end{thm}
+\begin{proof}
+Integrate $(\log F')'=2a$, then integrate $F'$ once. For some $c_0>0$ this gives
+\[
+ \begin{split}
+ F'&=c_0\big(L+\pi^{-1}(\log L+1)-d_\infty+o_*(1)\big),\\
+ F&=c_0\big(L^2/2+L(\pi^{-1}\log L-d_\infty)+o_*(L)\big).
+ \end{split}
+\]
+The first error follows by integrating the $o(L^{-2})$ tail from $L$ to infinity, and the second by integrating $o(1)$ up to $L$. The derivative bounds then follow from the integrands. By Proposition~\ref{speed},
+\[
+ \frac{A_*(\gamma)}{\gamma}=\frac{\pi F}{(F')^2}
+ =\frac{\pi}{2c_0}\left(1-\frac{2}{\pi L}+o_*(L^{-1})\right).
+\]
+Changing to $\gamma=2\pi/F$ preserves the estimates, since $\gamma\,d/d\gamma=-(V/L)L\,d/dL$, and $V/L$ tends to $1/2$ with all its logarithmic derivatives bounded.
+
+Write $\mathcal D=\gamma\,d/d\gamma$. The equation $(\mathcal D-2)(\mathcal D-3)e=A_*$ and boundedness of $e$ at infinity give
+\[
+ e(\gamma)=\int_1^\infty(s^{-3}-s^{-4})A_*(s\gamma)\,ds .
+\]
+This follows by two integrations, or by checking the equation and excluding the homogeneous terms $\gamma^2,\gamma^3$. The moment of the kernel at exponent $1$ is $1/2$, and at exponent $3/2$ it is $4/3$. The first moment and Lemma~\ref{lemweak} force $c_0=\pi/4$. Thus $L^{-1}\sim\sqrt\gamma/4$, with the corresponding differentiated expansion, proving the statement for $A_*$. The second moment calculation gives the correction for $e$. For clarity, after subtracting the first term in $A_*$ each logarithmic derivative is bounded by $C_j\gamma^{3/2}$ globally, by the expansion at zero and analyticity in $1/\gamma$ at infinity. Dominated convergence with the $3/2$ moment justifies all the claims for the remainder.
+\end{proof}
+
+\subsection*{Two checks on the length scale}
+
+First, the expansion just proved explains the size of the last margin in Section 2. Since $A_*=2\pi^2/K^2$, we have
+\[
+ \log K(\gamma)=\log\pi-\tfrac12\log\gamma+
+                       \frac{\sqrt\gamma}{4\pi}+o_*(\sqrt\gamma).
+\]
+Proposition~\ref{criterion} and $F'/(2V)\to\pi/4$ give
+\[
+ D(L)=\frac{F'}{2V}\mathcal D^2\log K(\gamma)
+      \sim\frac{\sqrt\gamma}{64}\sim\frac1{16L}.
+\]
+At $L=52$ the last expression equals $1/832\simeq0.0012019$. Applying the separate sample test in \texttt{compact.py} at this endpoint gives a computed value between $0.00119978$ and $0.00119980$. The error bound $10^{-8}$ of Section 2 therefore gives $0.00119977<D(52)<0.00119981$.
+
+Second, we can identify the constant which canceled in the proof. In the normalization of Tracy and Widom~\cite{TW}, the capacitance of the unit disks at separation $\kappa=2/L$ is $\kappa/\gamma=F(L)/(\pi L)$. The Kirchhoff formula proved by Hutson~\cite{Hutson} gives
+\[
+ \frac{F(L)}{\pi L}=\frac{L}{8}+\frac{\log(8\pi L)-1}{4\pi}+o(1).
+\]
+Comparison with the expansion of $F$ above yields $d_\infty=(1-\log(8\pi))/\pi$. This comparison uses only values of the capacitance. The derivative estimates were obtained directly from the endpoint series.
+
+\section{Allowing the transverse width to vary}
+
+Olshanii~\cite{O} derived an effective axial coupling from confined scattering. We project the interaction onto a Gaussian of variable width, following Salasnich, Parola and Reatto~\cite{SPR02,SPR}. The gas can lower its interaction energy by expanding sideways. We retain the finite depth of the laser potential.
+
+Write $m$ for the atomic mass, $a_s>0$ for the scattering length and $n$
+for the line density. With the bottom of the potential at zero, put
+\[
+ V(\rho)=U_0(1-e^{-2|\rho|^2/w_0^2}),\qquad
+ m\omega_\perp^2=4U_0/w_0^2,\qquad
+ a_\perp^2=\frac{\hbar}{m\omega_\perp}.
+\]
+We use the dimensionless parameters
+\[
+ x=a_s n,\qquad q=\frac{a_s^2}{a_\perp^2},\qquad
+ \delta=\frac{\hbar\omega_\perp}{2U_0}=\frac{2a_\perp^2}{w_0^2}.
+\]
+For $t>0$ take the transverse wave function on $\mathbb R^2$ to be
+\[
+ \chi_t(\rho)=\frac{\sqrt t}{\sqrt\pi a_\perp}
+ e^{-t|\rho|^2/(2a_\perp^2)}.
+\]
+Thus $t$ is the inverse squared width in oscillator units. Averaging the
+transverse kinetic and potential energies gives $\hbar\omega_\perp G(t)$
+per particle, with
+\[
+ G(t)=\frac t2+\frac{1}{2(t+\delta)}.
+\]
+Integrating the contact interaction against $|\chi_t|^4$ gives the axial
+coupling $2\hbar\omega_\perp a_s t$. Thus, in units of
+$\hbar\omega_\perp/a_s$, the energy per unit length is
+\[
+ \mathcal E(x,t)=xG(t)+x^3h(t/x),\qquad
+ h(u)=\frac{e(2qu)}{2q}.
+\]
+Here $e$ is the Lieb-Liniger energy function. At $\delta=0$ we recover
+harmonic confinement. For the finite trap we take $0<\delta<1$, so that
+the minimum of $G$ occurs at $t=1-\delta>0$.
+
+\begin{defn}
+A stable branch consists of stationary widths $t=t(x)>0$ with
+$\mathcal E_{tt}>0$ and positive compressibility. More precisely, writing
+$E(x)=\mathcal E(x,t(x))$, we require $E''(x)>0$. We set
+\[
+ c(x)^2=x E''(x)
+\]
+so that the physical sound speed is $\sqrt{\hbar\omega_\perp/m}\,c(x)$.
+\end{defn}
+
+We use Theorem~\ref{fixed}, namely the convexity of
+$s\mapsto\log K(e^s)$, throughout this section. We use the following
+functions evaluated at $u=t/x$,
+\[
+ p=-h'',\qquad W=h'+up,\qquad A=6h-4uh'-u^2p .
+\]
+Here $p\ge0$, $0<h'\le1$ and $A=\pi^2/(qK(2qu)^2)>0$ by the
+fixed-width sound speed formula. In particular $\log A(e^s)$ is concave.
+Define
+\[
+ \alpha=\frac{uA'}A,\quad \beta=-u\alpha',\quad
+ v=\frac{uW}{A},\quad \lambda=\frac{\alpha}{v}-2,\quad
+ r=\frac{up}{W},\quad b=1-h',\quad \tau=1-2v .
+\]
+
+\begin{lem}
+With this notation we have $\beta\ge0$, $0<\alpha\le1$ and
+\[
+ W\le 2v\le 1,\qquad 0\le\lambda\le\frac{2\tau}{1-\tau},
+ \qquad b\ge \tau+(1-\tau)r
+\]
+for every $u>0$.
+\end{lem}
+
+\begin{proof}
+Concavity gives $\beta\ge0$. At infinity $A$ has a positive finite limit
+since $K(\infty)=1$. At zero, $h(u)\sim u$ and $h'(u)\to1$.
+By monotonicity of $\alpha$, $A(u)/u$ is monotone near zero and has a
+limit, being bounded by $6h(u)/u$. Thus $up(u)$ has a limit, necessarily
+zero since $p=-h''$ is integrable there. This gives $A(u)\sim2u$.
+The two limiting slopes of $\log A(e^s)$ are therefore $1$ and $0$,
+giving $0\le\alpha\le1$ and $A(u)\le 2u$.
+
+The identity $A'=2W-uW'$ is useful twice. First,
+$\lambda=-uW'/W$. Second, integration of $(W/u^2)'=-A'/u^3$ gives
+\[
+ v=\int_1^\infty \frac{\alpha(us)A(us)}{s^4A(u)}\,ds
+ \le\frac{\alpha}{3-\alpha}\le\frac12 .
+\]
+Indeed $uW=6h-3uh'-A$ is bounded at infinity, and the tangent bound
+from concavity is $A(us)\le A(u)s^\alpha$ for $s\ge1$. Consequently
+$\alpha>0$ and $\lambda\ge1-\alpha\ge0$. The upper bound on $\lambda$
+uses $\alpha\le1$. Finally $W\le2v$ since $A\le 2u$,
+and $1-b=W(1-r)\le(1-\tau)(1-r)$.
+\end{proof}
+
+We next calculate the change in the sound speed due to minimization.
+Put $y=t+\delta$, $z=t/y$. The stationary equation and the three entries
+of the Hessian at a stationary point are
+\[
+ y^{-2}=1+2xh',\qquad
+ \mathcal E_{tt}=x\Delta,\quad \Delta=y^{-3}-p,\qquad
+ \mathcal E_{xt}=xW,\qquad \mathcal E_{xx}=xA.
+\]
+For $\Delta>0$ introduce
+\[
+ k=\frac{W}{u\Delta},\quad d=1+k,\quad J=1-kv,\quad
+ w=kz(1+kr),\quad U=\frac{1-y^2}{2}.
+\]
+In particular $0<y<1$ and $0<z<1$. Differentiating the stationary
+equation gives $t'=-W/\Delta$, hence
+\[
+ c^2=x^2(A-W^2/\Delta)=x^2 A J.
+\]
+Stability amounts to $J>0$ when $\Delta>0$. Substitution gives
+\[
+ \gamma=2qu=2qWy^3(1/k+r),\qquad
+ k=\frac{U(1+kr)}{z(1-r)},\qquad
+ w=\frac{U(1+kr)^2}{1-r}.
+\]
+
+A dot denotes $d/d\log x$. Since $\dot t=-kt$ and $\dot u=-d u$,
+we get
+\[
+ \begin{aligned}
+ \dot k&=k(d+\lambda d^2-3w),&
+ \dot z&=-zk(1-z),&
+ \dot r&=d\{\lambda(1-r)-r\},\\
+ \dot v&=vd(\lambda+\alpha-1),&
+ \dot\alpha&=d\beta .
+ \end{aligned}
+\]
+To see the first identity directly, use $\dot W/W=d\lambda$ and
+$\dot \Delta/\Delta=3w-kd\lambda$. Set $B=-\frac{d}{d\log x}\log(AJ)$.
+Then $\frac{d}{d\log x}\log c=1-B/2$ and
+\[
+ JB=d^3(\alpha-2v)+2vd-3kvw .
+\]
+Differentiating this quotient and then inserting $\alpha=v(\lambda+2)$
+gives
+\[
+ J^2\dot B=d^4J\beta+kvR .
+\]
+To display the expansion grouped by powers of $\lambda$, put
+$P(k,w)=3d-\frac32(k+10)w+3(5-k)w^2$. Then
+\[
+ \begin{aligned}
+ R={}&P(k,w)+\frac{12w^2krJ}{1+kr}+\tau^2 d^4\\
+ &+\tau\left\{d(k+2)(1+k-k^2)+\tfrac32(k+4)w+3kw^2\right\}\\
+ &+\lambda d^2\left\{d(1-kv)+4d^2v^2-6(3+v-2kv)w\right\}\\
+ &+\lambda^2 d^4(3+2v+v^2-2kv).
+ \end{aligned}
+\]
+This form separates the fixed-width curvature $\beta$ from the
+polynomial to be estimated. The script \texttt{identities.py} checks the two identities for $B$ and $\dot B$ by polynomial arithmetic.
+
+\begin{lem}\label{lem:localize}
+Let $0<q\le4\cdot10^{-5}$ and $0<\delta<1$.
+At every stationary point with $\Delta>0$, $J\ge0$, we have $R>0$ if
+$k\le1/20$. If $k\ge1/20$, then $k<2.13$, $b<0.06$, $w<0.56$ and
+\[
+ R\ge P(k,U)-23.5d^2b,\qquad
+ b\le 2.18\sqrt q\,\frac{y^{3/2}}{\sqrt k}.
+\]
+In particular, at any stable point where
+$\frac{d^2}{d(\log x)^2}\log c(x)\ge0$, we must have
+\[
+ \frac1{20}<k<2.13,\qquad
+ y^2+\delta/y\le 930\sqrt q\, y^{3/2}
+\]
+with $y=t(x)+\delta$ and $k=-d\log t/d\log x$.
+\end{lem}
+
+\begin{proof}
+First suppose $k\le1/20$. Then $w\le k(1+k)\le0.0525$, hence
+$P(k,w)>2$. The coefficient of $\lambda d^2$ is bounded below by
+\[
+ 1+4v^2-6(3+v)\cdot0.0525>0
+\]
+since $d(1-kv)\ge1$ in this range. All other terms have the required
+sign.
+
+Next suppose $k\ge1/20$. We have $\gamma\le 8\cdot10^{-5}(20+1)=0.00168$.
+Lemma~\ref{lemweak} gives
+\[
+ b\le1.45\sqrt\gamma<0.06,\qquad
+ v>0.47,\qquad k\le1/v<2.13 .
+\]
+Applying the formula for $\gamma$ a second time with $kr<2.13\cdot0.06$
+gives
+\[
+ b\le 2.18\sqrt q\,\frac{y^{3/2}}{\sqrt k},
+ \qquad kr\le kb<0.021,\qquad w<0.56 .
+\]
+The coefficient of $\tau$ is at least $-2d^2$, since for $k\ge1.5$
+we have $(k+2)/d\le1.4$ and $k^2-k-1\le 2.13^2-2.13-1$.
+For $k<1.5$ this coefficient is positive. The coefficient of
+$\lambda d^2$ is at least
+\[
+ d\{1+4v^2+kv(4v-1)\}-21w\ge1+4v^2-21w>-10 .
+\]
+Also $0\le w-U=Ur(1+2k+k^2r)/(1-r)\le d^2r/(2\cdot0.94)$.
+Since $5-k>0$, this implies $P(k,w)\ge P(k,U)-10d^2r$.
+Combining these estimates and dropping the positive quadratic terms gives
+\[
+ R\ge P(k,U)-d^2(10r+2\tau+10\lambda)
+   \ge P(k,U)-23.5d^2 b .
+\]
+The last step uses $b\ge\tau+0.94r$ and $\lambda\le 2\tau/0.94$.
+
+It remains to estimate the leading polynomial. Since $k-U\ge k\delta/y$
+and $k\ge U$, we obtain
+\[
+ \begin{aligned}
+ P(k,U)&=\frac34\{(2+3y^2-y^4)k+5y^4-1\}\\
+       &\ge\frac34\left(\frac{y^2}{2}+3y^4+\frac{y^6}{2}
+                         +\frac{2k\delta}{y}\right)
+        \ge\frac38(y^2+\delta/y).
+ \end{aligned}
+\]
+Indeed $k\ge1/4$ if $y^2\le1/2$, and otherwise
+$3y^4\ge3/4$ while $\delta/y<1$. The function $\sqrt{k}/(1+k)^2$
+increases up to $1/3$ and decreases thereafter, giving a lower bound
+of $0.148$ on $[1/20,2.13]$. If $\dot B\le0$, then $R\le0$ by
+$\beta\ge0$. The estimates give the last assertion since
+$23.5\cdot2.18<(3/8)\cdot0.148\cdot930$.
+\end{proof}
+
+We now give two sufficient conditions for strict concavity. We also
+compare the energy at a stable stationary point with the limiting
+energy as the transverse width tends to infinity.
+
+\begin{thm}\label{thm:guide}
+Let $0<q\le 4\cdot 10^{-5}$ and $0<\delta<1$.
+Then there is a single stable branch on an interval $0<x<x_*$.
+At every such density the stationary width is the unique global
+minimizer. Moreover, if
+\[
+ \delta\ge1/10\qquad\text{or}\qquad
+ q\le 2.84\cdot10^{-6}\delta^{1/3},
+\]
+then $s\mapsto\log c(e^s)$ has strictly negative second derivative
+throughout this branch.
+\end{thm}
+
+\begin{proof}
+Parametrize the stationary points by $0<t<1-\delta$. For fixed $t$,
+the function $x h'(t/x)$ increases from zero to infinity, with derivative
+$W>0$. The stationary equation therefore defines a unique $x=x(t)$,
+with $x'(t)=-\Delta/W$. At the two ends of this interval,
+\[
+ x(0+)=(\delta^{-2}-1)/2,\qquad x((1-\delta)-)=0 .
+\]
+These limits follow by comparing the stationary equation at each fixed
+$x$ with its limits in $t$.
+
+Consider $C=\Delta-W^2/A$ on this curve. At the left end $C$ is negative
+since $W\ge h'\to1$ and $A\to0$. At the right end $C\to1$ since
+$u\to\infty$, $A\to\pi^2/q$, $uW$ is bounded and $0\le up\le W$.
+At every zero of $C$ we have $\Delta>0$, $kv=1$ and $k\ge2$.
+Thus $w<0.56$ by Lemma~\ref{lem:localize}. At such a point $\alpha=v(\lambda+2)=(\lambda+2)/k\ge2/k$ since $\lambda\ge0$. Using the local parametrization by $x$ gives
+\[
+ \frac{d(kv)}{d\log x}
+ =d\{\alpha+\lambda(k+2)\}-3w
+ \ge \frac{2d}{k}-3w>0 .
+\]
+Since $\dot t=-kt<0$ and $C=\Delta J$, every zero of $C$ has positive
+derivative in $t$. There is exactly one, say $t_*$. Thus the stable
+stationary points are precisely those with $t_*<t<1-\delta$, where
+$x(t)$ decreases strictly from $x_*=x(t_*)$ to zero.
+
+To exclude a competing width, put $y_*=t_*+\delta$ and $u_*=t_*/x_*$.
+At the zero just found we have $b_*<0.06$ and
+$u_*=W_* y_*^3(1/k_*+r_*)>0.44 y_*^3$. For fixed $x$, put
+$f_x(t)=G'(t)+x h'(t/x)$. When $0<t\le t_*/2$,
+\[
+ f_{x_*}(t)\le -(t_*-t)y_*^{-3}+x_* b_*<0 .
+\]
+On $t_*/2\le t\le t_*$, we have $u=t/x_*\ge u_*/2$ and
+$up=W-h'\le1-h'\le b_*$. It follows that
+\[
+ f_{x_*}'(t)\ge y_*^{-3}-2b_*/u_*>0 .
+\]
+Since $f_{x_*}(t_*)=0$, this proves $f_{x_*}<0$ to the left of $t_*$.
+Now $f_x$ increases strictly with $x$, so $f_x(t)<0$ for $0<t\le t_*$
+whenever $x<x_*$. For $t\ge1-\delta$ we have $f_x(t)>0$.
+Between these two ranges there is just one zero, and
+$\mathcal E_t=xf_x$ changes from negative to positive there. This proves
+global minimality and uniqueness.
+
+For the curvature assertion, Lemma~\ref{lem:localize} requires
+$y^{1/2}+\delta y^{-5/2}\le930\sqrt q$ at any point with $\dot B\le0$.
+This is impossible for $q\le 2.84\cdot10^{-6}\delta^{1/3}$, since
+the minimum over $y>0$ of the left side is
+$(6/5)5^{1/6}\delta^{1/6}$ and $930\sqrt{2.84\cdot10^{-6}}<(6/5)5^{1/6}$.
+
+Suppose now that $\delta\ge1/10$. For $1/20\le k\le 2.13$ we claim
+\[
+ H=\frac{\sqrt k}{d^2 y^{3/2}}P(k,U)>\frac13 .
+\]
+If $k\le0.18$, then $y\ge0.8$ by $k\ge U$, and
+\[
+ H\ge 0.2\cdot\frac34\sqrt y
+       \left(\frac12+3y^2+\frac{y^4}{2}\right)>\frac13 .
+\]
+If $k\ge0.6$, then $2k-1\ge k/3$. The arithmetic-geometric mean
+inequality for $1/3,y^2,y^2,y^2$ gives
+\[
+ H\ge 3^{3/4}\frac{k^{3/2}}{(1+k)^2}>\frac13 ,
+\]
+using monotonicity of the last fraction up to $k=3$.
+
+Finally let $0.18\le k\le0.6$. Here $\sqrt{k}/d^2\ge0.3$ and
+$k\ge U/z\ge 5y(1-y^2)/(10y-1)$. Substitution gives
+\[
+ P(k,U)\ge\frac34\,\frac{1+5y^3-5y^4+30y^5+5y^7}{10y-1}
+ >\frac98 y^{3/2}.
+\]
+Indeed $1+25y^5\ge10y^{5/2}$ and $1-y+y^2\ge3/4$.
+After division by $y^{5/2}$ the remaining bound follows from
+$3/(2y)+(15/4)\sqrt y>5$, by the arithmetic-geometric mean
+inequality for $3/(2y),(15/8)\sqrt y,(15/8)\sqrt y$.
+Thus $H>0.3\cdot9/8>1/3$ in the middle interval as well.
+Since $23.5\cdot2.18\sqrt{4\cdot10^{-5}}<1/3$, the bounds of
+Lemma~\ref{lem:localize} give $R>0$ throughout the stable branch.
+This completes the proof.
+\end{proof}
+
+\section{The critical depth}
+
+We now let $q$ tend to zero. There are three effects at large $x$. The transverse kinetic energy, the first correction from the Lieb-Liniger equation and the finite depth of the trap give relative corrections of respective orders $x^{-1}$, $\sqrt q\,x^{-3/4}$ and $\delta\sqrt x$. They have the same size for $x$ of order $q^{-2}$ and $\delta$ of order $q^3$. The purpose of the localization bound was to make sure that this balance detects the global change of sign.
+
+Use the rescaled variables
+\[
+ X=q^2x,\qquad T=t/q,\qquad \ell=\delta/q^3,\qquad
+ {\cal F}_{q,\ell}(X,T)=q^3\mathcal E(X/q^2,qT).
+\]
+Here and throughout the section the energy uses $\delta=\ell q^3$. We denote its rescaled minimum over $T$ by $F_{q,\ell}(X)$. This function is distinct from the integral $F$ of Section~1.
+
+\begin{lem}\label{inner}
+On each compact rectangle $0<X_1\leq X\leq X_2$ and $0\leq\ell\leq M$, for all sufficiently small $q>0$ the minimum is unique and stable. We have
+\[
+ F_{q,\ell}(X)=\sqrt2 X^{3/2}+q^2 R_\ell(X)+o(q^2),\qquad
+ R_\ell(X)=\frac{\sqrt X}{2\sqrt2}-\ell X^2-\frac{4X^{3/4}}{3\pi\,2^{1/4}},
+\]
+uniformly with every fixed number of $X,\ell$ derivatives.
+\end{lem}
+\begin{proof}
+The unminimized energy is
+\[
+ {\cal F}_{q,\ell}(X,T)
+ =\frac{X}{2(T+\ell q^2)}+\frac{q^2XT}{2}
+   +\frac{X^3}{2q^4}e(2q^4 T/X).
+\]
+Its derivative in the original width variable is negative at $t=0+$ for small $q$ since $x=O(q^{-2})$ and $\delta^{-2}$ is at least of order $q^{-6}$ when $\ell>0$. At $\ell=0$ the energy diverges at $0$. The derivative is positive for $t\geq1$. At any stationary point $0<t<1$ we have $\gamma\leq 2q^3/X_1$ and
+\[
+ (T+\ell q^2)^{-2}=q^2+2X e'(\gamma).
+\]
+All stationary points therefore approach $T_0=(2X)^{-1/2}$ uniformly. Theorem~\ref{differentiable} gives, on compact subsets with $T>0$,
+\[
+ {\cal F}_{q,\ell}=\frac{X}{2T}+X^2 T+
+ q^2\left(\frac{XT}2-\frac{\ell X}{2T^2}
+ -\frac{4\sqrt2}{3\pi}X^{3/2}T^{3/2}\right)+o(q^2).
+\]
+The error has this order with any fixed number of ordinary derivatives in $X,T,\ell$, since differentiating $e$ here only uses logarithmic derivatives with bounded multipliers. The leading second derivative in $T$ is $X/T^3>0$. Thus the minimum is unique, and the stationary equation gives $T=T_0+O(q^2)$ with all fixed derivatives by implicit differentiation. Substitution gives the formula, since the leading term is stationary at $T_0$. Its minimized value has positive second derivative in $X$, proving stability.
+\end{proof}
+
+Define constants
+\[
+ A_0=\frac1{8\sqrt2},\qquad B_0=\frac9{64\pi\,2^{1/4}},\qquad
+ C_*=\frac{B_0}{3}\left(\frac{5B_0}{6A_0}\right)^5
+     =0.00007062011529\ldots .
+\]
+The following theorem describes a change in the sign of a derivative. At the transition itself the distinction between strict concavity and pointwise strict negativity matters.
+
+\begin{thm}\label{sharp}
+For all sufficiently small $q>0$ there is exactly one $\delta_c(q)\in(0,1)$ such that $s\mapsto\log c(e^s)$ is concave on the entire stable branch precisely for $\delta_c(q)\leq\delta<1$. The second derivative is strictly negative above the threshold and vanishes at exactly one density at equality, where strict concavity still holds. Moreover
+\[
+ \delta_c(q)\sim C_*q^3,\qquad
+ q^2 x_c(q)\longrightarrow \left(\frac{6A_0}{5B_0}\right)^4
+\]
+as $q\downarrow0$, with $x_c(q)$ the unique density of zero curvature at the threshold.
+\end{thm}
+
+\begin{proof}
+Put $\mathcal D_X=X\partial_X$ and define
+\[
+ P_q(X,\ell)=\frac{3\sqrt2}{4}\frac X{q^2}
+ \mathcal D_X^2\log\big(\sqrt X\,\partial_X^2 F_{q,\ell}(X)\big).
+\]
+It has the sign of the curvature in question, since $c^2=q^{-1}X\partial_X^2 F_{q,\ell}$ and $\log X$ is affine in $\log x$. By Lemma~\ref{inner} we have, locally uniformly with all fixed derivatives,
+\[
+ P_q(X,\ell)\longrightarrow
+ X\mathcal D_X^2\big(\sqrt X\, R_\ell''(X)\big)
+ =-A_0+B_0 X^{1/4}-\frac{\ell}{2}X^{3/2}=:P_0(X,\ell).
+\]
+Indeed $\sqrt X\,\partial_X^2(\sqrt2 X^{3/2})=3\sqrt2/4$. Writing $v=X^{1/4}$ gives $-A_0+B_0 v-\ell v^6/2$. This polynomial has a double positive root for $\ell=C_*$ at $v_*=6A_0/(5B_0)$, and is strictly negative at all other positive arguments for that value of $\ell$. Writing $X_*=v_*^4$, we obtain $v_*\simeq2.818$ and $X_*\simeq63.05$.
+
+We must exclude a second change of sign at densities escaping this scaling. By Lemma~\ref{lem:localize}, at any point with curvature at least zero, $Y=y/q$ satisfies
+\[
+ Y^{1/2}+\ell Y^{-5/2}\leq930.
+\]
+Thus $Y\leq930^2$ and $\ell\leq930^6$. For $\ell\geq\ell_0=C_*/2$ we also have $Y\geq(\ell_0/930)^{2/5}$. Since $1-e'(\gamma)<0.06$ there, the stationary equation
+\[
+ X=\frac{1-q^2Y^2}{2Y^2 e'(\gamma)}
+\]
+places all these points in a fixed compact interval $I\subset(0,\infty)$ for sufficiently small $q$. Enlarge $I$ so $X_*$ lies in its interior.
+
+Choose $M>930^6+1$. By Lemma~\ref{inner}, every point of $I\times[0,M]$ represents a stable minimum for $q$ small enough. For $\ell\leq\ell_0$ we have $P_q(X_*,\ell)>0$ uniformly. On $I\times[\ell_0,M]$, the derivative $\partial_\ell P_q$ converges uniformly to $-X^{3/2}/2$, so is bounded above by a strictly negative constant. Thus
+\[
+ m_q(\ell)=\max_{X\in I}P_q(X,\ell)
+\]
+is continuous and strictly decreasing there. It is negative at $M$ and has a unique zero $\ell_c(q)$. The localization argument excludes any other obstruction outside $I$ for $\ell\geq\ell_0$, including $\ell>M$. Hence $\delta_c(q)=q^3\ell_c(q)$ has the claimed threshold property.
+
+Uniform convergence gives $\ell_c(q)\to C_*$ and every maximizing density at this zero tends to $X_*$. Near $(X_*,C_*)$ the limiting second derivative with respect to $X$ is strictly negative, and the same holds for $P_q$ by the differentiated convergence. Thus there is just one maximizing point for small $q$. The isolated zero of the curvature leaves the first derivative of the logarithmic speed strictly decreasing, proving strict concavity at equality.
+\end{proof}
+
+The limiting sign test has a simple form when $z=(X/X_*)^{1/4}$ and $\sigma=\ell/C_*$. Dividing by $A_0$ gives $-1+6z/5-\sigma z^6/5$. The tangency at $z=1$ explains why the sign can change at one density before an interval of positive curvature appears.
+
+\begin{center}
+\begin{tikzpicture}[x=6cm,y=3.2cm,font=\small]
+\draw[black!14] (0,-.8) to (1.45,-.8) (0,-.4) to (1.45,-.4) (0,.2) to (1.45,.2);
+\draw[->] (0,-1.03) to (0,.32) node[above] {$P_0/A_0$};
+\draw[->] (0,0) to (1.5,0) node[right] {$z$};
+\draw[densely dotted] (1,-1.03) to (1,.22);
+\foreach \x in {0.5,1,1.4} \draw (\x,0.02) to (\x,-.02) node[below=1pt] {$\x$};
+\foreach \y in {-0.8,-0.4,0.2} \node[left] at (0,\y) {$\y$};
+\begin{scope}
+\clip (0,-1.04) rectangle (1.45,.27);
+\draw[thick,magenta!78!black,domain=0:1.45,samples=120] plot (\x,{-1+1.2*\x-.10*\x^6});
+\draw[thick,blue!70!black,domain=0:1.45,samples=120] plot (\x,{-1+1.2*\x-.20*\x^6});
+\draw[thick,teal!85!black,dashed,domain=0:1.45,samples=120] plot (\x,{-1+1.2*\x-.40*\x^6});
+\end{scope}
+\fill[blue!70!black] (1,0) circle (1.5pt);
+\draw[thick,magenta!78!black] (1.56,-.27) to (1.70,-.27) node[right] {$\sigma=1/2$};
+\draw[thick,blue!70!black] (1.56,-.47) to (1.70,-.47) node[right] {$\sigma=1$};
+\draw[thick,teal!85!black,dashed] (1.56,-.67) to (1.70,-.67) node[right] {$\sigma=2$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{A direct obstruction in the harmonic trap}
+The preceding result locates the transition at small $q$. There is also a short way of seeing why a universal concavity assertion must fail. It uses only the first two terms of the energy to obtain the contradiction.
+
+\begin{prop}
+For every fixed $q>0$ the harmonic model has a stable minimizing branch at large $x$. Logarithmic concavity of the speed fails on every tail of this branch. For the same $q$ it also fails on a stable interval for all sufficiently small $\delta>0$.
+\end{prop}
+\begin{proof}
+When $\delta=0$, every stationary point has $t\leq1$ and $t^{-2}=1+2xe'(2qt/x)$. Hence $t\sim(2x)^{-1/2}$. The change $t=T/\sqrt{x}$ gives a leading energy $x^{3/2}(1/(2T)+T)$ with a unique nondegenerate minimum. Theorem~\ref{differentiable} and the implicit equation give a unique minimizer for large $x$ and $E''(x)\sim3\sqrt2/(4\sqrt{x})>0$. Indeed after division by $x^{3/2}$ the rescaled energy converges with two derivatives in $T$ and $\log x$ on a compact neighborhood of $1/\sqrt2$. For the first correction, evaluate the quantum term at the asymptotic minimum. Equivalently, sandwich the minimum by testing at the mean field minimizer and bounding the mean field part from below by its minimum $x\sqrt{1+2x}$. Both evaluations of the correction give
+\[
+ E(x)=\sqrt2 x^{3/2}-\frac{4\sqrt q}{3\pi 2^{1/4}}x^{3/4}+o(x^{3/4}).
+\]
+If $\log c(e^s)$ were concave on a tail, so would be $\log(\sqrt{x}E''(x))$ as a function of $s=\log x$. It has a finite limit, so it must increase weakly to that limit. It follows that $E(x)-\sqrt2 x^{3/2}$ is concave on a tail. This is impossible for a sublinear function tending to $-\infty$, since a single negative secant forces at least linear decay.
+
+Choose a strict violation at three finite points in this tail. On their compact span the minimizing width and the speed vary continuously for small $\delta$. Indeed every stationary point satisfies $1\ge t+\delta\ge(1+2x)^{-1/2}$, so none escapes, and the harmonic minimum is nondegenerate. The three-point violation persists.
+\end{proof}
+
+\section{Two rubidium traps}
+
+To apply Theorem~\ref{thm:guide} we use the laser waists and transverse frequencies of Steinhauer~\cite{S} and Mu\~noz de Nova, Golubkov, Kolobov and Steinhauer~\cite{N}. We take $m=1.44316\cdot10^{-25}$ kg and the nominal $^{87}$Rb scattering length $a_s=5.3$ nm as in Fang, Johnson, Roscilde and Bouchoule~\cite{Fang}. We model the beam at its focus by a circular Gaussian, so $a_\perp^2=\hbar/(2\pi m f_\perp)$ and $\delta=2a_\perp^2/w_0^2$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Source & $f_\perp$ (Hz) & $w_0$ ($\mu$m) & $a_\perp$ ($\mu$m) & $10^5q$ & $\delta$\\
+\midrule
+2016~\cite{S} & 140 & 3.6 & 0.911 & 3.38 & 0.1282\\
+2019~\cite{N} & 130 & 3.9 & 0.946 & 3.14 & 0.1176\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both guides satisfy $q<4\cdot10^{-5}$ and $\delta>1/10$. Thus on the stable branch of the variational model, doubling the line density produces a smaller fractional increase in speed at higher densities.
+
+The circular Gaussian model assumes negligible residual transverse force. Its restoring force peaks at $|\rho|=w_0/2$, with
+\[
+ \frac{\max|\nabla V|}{m g_{\rm grav}}
+ =\frac{\omega_\perp^2w_0}{2\sqrt e\,g_{\rm grav}},
+\]
+where $g_{\rm grav}=9.81$ m/s$^2$. The two ratios are only $0.086$ and $0.080$. The beam alone could not support the atoms against gravity in the transverse direction. Steinhauer~\cite{S14} describes compensation by a vertical magnetic field gradient in the earlier apparatus. An ideal linear magnetic potential cancels the uniform force without changing the transverse curvature. We assume zero tilt, since the residual force in the later experiments is unknown to us.
+
+\subsection*{The outside sound speed}
+
+In Steinhauer~\cite[Fig.~2(b)]{S}, blue marks the outside region used for correlations. From $-8$ to $-4\,\mu$m relative to the horizon we read about $47$ atoms per micrometer. Including the sloping ends gives roughly $43$ to $57$ (see \texttt{reading.py} and arXiv:1510.00621v3, p.~8). The reported rms spatial variation is $8\%$ (p.~14). We use two illustrative density ranges, $45$ to $50$ for the flatter part and $40$ to $60$ for the full segment.
+
+With $n$ in atoms per micrometer, $x=0.0053n$. Write $C(n)=S c(x)$ for the speed in mm/s, where $S=10^3\sqrt{h f_\perp/m}$ with $h,f_\perp,m$ in SI units. At $n=47$ we have $x=0.2491$. Equating the quoted maximum interaction energy $h\times70$ Hz to the frozen harmonic expression $2\hbar\omega_\perp x$ also gives $x\simeq0.25$.
+
+At $n=47$ we obtain the following speeds by solving the integral equation of Section 1 numerically (\texttt{direct.py}) and comparing with the mean field value $S\sqrt{2x}$.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Axial model & Transverse profile & $t$ & Speed (mm/s)\\
+\midrule
+Mean field & Fixed harmonic & 1 & 0.566\\
+Lieb-Liniger & Fixed harmonic & 1 & 0.565\\
+Lieb-Liniger & Optimized, harmonic trap & 0.818 & 0.490\\
+Lieb-Liniger & Optimized, finite well & 0.690 & 0.446\\
+\bottomrule
+\end{tabular}
+\end{center}
+At fixed width the axial correction is small. Transverse expansion reduces the coupling and contributes $-x^2W^2/\Delta$ to $c^2$. The finite well prediction is about $22\%$ below the reported $0.57$ mm/s~\cite{S}, shown dashed. The curves join numerical values for the three Lieb-Liniger models. The dots mark $n=47$ and the shading marks $45\le n\le50$.
+\begin{center}
+\begin{tikzpicture}[x=0.16cm,y=10.6cm,font=\small]
+\fill[blue!8] (45,0.40) rectangle (50,0.85);
+\foreach \v in {0.40,0.50,0.60,0.70,0.80}{
+  \draw[black!14] (40,\v) to (104,\v);
+  \node[left] at (40,\v) {$\v$};
+}
+\foreach \j in {40,50,60,70,80,90,100}{
+ \draw[black!16] (\j,0.40) to (\j,0.85);
+ \node[below] at (\j,0.40) {$\j$};
+}
+\draw[black!60] (40,0.85) to (40,0.40) to (104,0.40);
+\node[right] at (40,0.88) {Sound speed (mm/s)};
+\node[below] at (72,0.343) {Line density (atoms per $\mu$m)};
+\draw[black!70,densely dashed] (40,0.57) to (104,0.57);
+\node[left,black!75] at (40,0.57) {$0.57$};
+\draw[very thick,teal!78!black] plot coordinates {
+(40,0.521314) (45,0.552982) (47,0.565154) (50,0.582935) (55,0.611423)
+(60,0.638644) (65,0.664752) (70,0.689874) (75,0.714113) (80,0.737557)
+(85,0.760280) (90,0.782343) (95,0.803801) (97,0.812226) (100,0.824702)
+(104,0.841049)
+} node[right] {Fixed width};
+\fill[teal!78!black] (47,0.565154) circle (1.7pt);
+\draw[very thick,blue!78!black] plot coordinates {
+(40,0.459602) (45,0.481443) (47,0.489651) (50,0.501460) (55,0.519943)
+(60,0.537115) (65,0.553155) (70,0.568207) (75,0.582390) (80,0.595801)
+(85,0.608523) (90,0.620626) (95,0.632169) (97,0.636642) (100,0.643205)
+(104,0.651699)
+} node[right] {Harmonic};
+\fill[blue!78!black] (47,0.489651) circle (1.7pt);
+\draw[very thick,magenta!82!black] plot coordinates {
+(40,0.419987) (45,0.438836) (47,0.445871) (50,0.455945) (55,0.471590)
+(60,0.485987) (65,0.499304) (70,0.511681) (75,0.523229) (80,0.534043)
+(85,0.544203) (90,0.553774) (95,0.562814) (97,0.566293) (100,0.571374)
+(104,0.577904)
+} node[right] {Finite well};
+\fill[magenta!82!black] (47,0.445871) circle (1.7pt);
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\subsection*{Bounds for the finite well}
+
+At what density would the nominal guide give the reported speed? Theorem~\ref{thm:guide} allows us to answer this question by checking finitely many densities. The proof is independent of the numerical solution used for the graph.
+
+\begin{prop}\label{outside}
+For the nominal 2016 guide the stable minimizing branch satisfies
+\[
+ 0.432<C(n)<0.459\quad(45\le n\le50),\qquad
+ 0.413<C(n)<0.489\quad(40\le n\le60).
+\]
+The first density at which $C(n)=0.57$ lies strictly between $97$ and $104$.
+\end{prop}
+\begin{proof}
+We have $q<3.39\cdot10^{-5}$ and $0.128<\delta<0.129$. At each density in the table below the equation $y^{-2}=1+2xh'$ has a solution between $t=0$ and $t=1-\delta$ by the endpoint signs. At any solution $\gamma\le 2q(1-\delta)/x<0.00028$. Take $\varepsilon$ as in the table, so $\varepsilon>1.45\sqrt{2q(1-\delta)/x}$, and set $a=1-\varepsilon$. Lemma~\ref{lemweak} and Section 7 give
+\[
+ a<h'\le W\le1,\qquad up\le\varepsilon,\qquad 2ua\le A\le2u .
+\]
+Take $y_-<(1+2x)^{-1/2}$ and $y_+>(1+2ax)^{-1/2}$. Then $t_-=y_{-}-0.129$ and $t_+=y_{+}-0.128$ bound $t$ from below and above. Likewise $\Delta_-=y_+^{-3}-\varepsilon x/t_-$ and $\Delta_+=y_-^{-3}$ bound $\Delta$. The lower bounds are positive, and
+\[
+ 2axt_- -\frac{x^2}{\Delta_-}
+ \le x^2(A-W^2/\Delta)\le
+ 2xt_+ -\frac{a^2x^2}{\Delta_+}.
+\]
+Multiplying by $S^2$ and taking square roots gives the following enclosures. The script \texttt{plateau.py} checks the inequalities by rational arithmetic.
+\begin{center}
+\begin{tabular}{@{}rrrrc@{}}
+\toprule
+$n$ & $\varepsilon$ & $y_-$ & $y_+$ & Interval for $C(n)$\\
+\midrule
+40 & 0.025 & 0.8380 & 0.8412 & $(0.413,0.423)$\\
+45 & 0.023 & 0.8228 & 0.8260 & $(0.432,0.442)$\\
+47 & 0.023 & 0.8169 & 0.8202 & $(0.439,0.449)$\\
+50 & 0.023 & 0.8084 & 0.8117 & $(0.449,0.459)$\\
+60 & 0.021 & 0.7818 & 0.7851 & $(0.479,0.489)$\\
+97 & 0.016 & 0.7021 & 0.7051 & $(0.559,0.5697)$\\
+104 & 0.016 & 0.6896 & 0.6926 & $(0.5706,0.582)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Positivity gives stability, so Theorem~\ref{thm:guide} places these points on a single minimizing branch. Since $C(97)<0.57<C(104)$, the secant slope of $\log C$ against $\log n$ between these densities is positive. By concavity every secant to its left has positive slope. Thus $C$ increases up to $97$, giving both interval bounds, and continuity gives the first crossing.
+\end{proof}
+
+\subsection*{Can a change of well depth close the gap?}
+Keep $f_\perp=140$ Hz and $40\le n\le60$. At any stable point with $0\le\delta<1$ we have $t\le1$, so $\gamma<0.00032$ and we may take $a=0.974$. Using $t\le y$ and $\Delta\le y^{-3}$ gives
+\[
+ \frac{C(n)^2}{S^2}\le
+ \frac{2x}{\sqrt{1+2ax}}-\frac{a^2 x^2}{(1+2x)^{3/2}}.
+\]
+The right hand side increases, as differentiation and $2(1+ax)(1+2x)>a^2x(2+x)$ show. At $x=0.318$ the bound gives $C(n)<0.541$ throughout the interval, including the harmonic limit. Thus changing the depth at fixed frequency cannot account for the reported speed in this density range.
+
+\newpage
+\subsection*{What is being compared?}
+
+The calculation assigns a local equilibrium speed to each line density. At $n=47$ the rigorous interval is $(0.439,0.449)$ mm/s. Its width reflects the bounds in the proof. The spread in predictions when $n$ varies is a separate effect.
+
+Steinhauer~\cite[Figs.~2, 3]{S} fitted the dispersion relation over a finite region in a separate experiment with an oscillating horizon. A quantitative test of our local equilibrium prediction would require the density profile, spatial weighting and uncertainties for that fit. In particular, the first crossing in Proposition~\ref{outside} is a prediction of the nominal guide. It does not estimate the density of the experimental gas.
+
+\subsection*{Where is the transition?}
+
+Inserting the first row's $q$ into the leading equivalents of Theorem~\ref{sharp} gives
+\[
+ \frac{X_*}{q^2}\simeq5.5\cdot10^{10},\qquad
+ C_*q^3\simeq2.7\cdot10^{-18}.
+\]
+These correspond to a line density near $10^{19}$ m$^{-1}$ and a well depth of about $1.8\cdot10^{17}\hbar\omega_\perp$. They are formal extrapolations of the small $q$ laws. The conclusion for the two guides uses the direct bounds of Theorem~\ref{thm:guide}. The script \texttt{scales.py} reproduces these comparisons.
+
+At the threshold in Theorem~\ref{sharp} the central gas parameter $n|\chi_t(0)|^2a_s^3=qxt/\pi$ tends to $\sqrt{X_*/2}/\pi$, about $1.79$. This lies outside the dilute regime. Interpreting this transition experimentally would therefore require a separate microscopic analysis.
+
+\begin{question}
+How does the speed change if one minimizes over the whole transverse profile instead of the Gaussian family? In particular, does an analogous transition persist for a repulsive microscopic interaction in a regime where the central gas parameter is small?
+\end{question}
+
+\subsection*{Sound and correlations}
+
+The distinction between sound propagation and phonon production matters here. Balbinot, Fabbri, Fagnocchi, Recati and Carusotto~\cite{Bal} proposed looking for correlated density fluctuations on opposite sides of a horizon. Michel, Coupechoux and Parentani~\cite{M} studied these correlations in a transonic flow and examined corrections from transverse confinement.
+
+What stimulated the signal in the two-horizon experiment of Steinhauer~\cite{S14}? Tettamanti, Cacciatori, Parola and Carusotto~\cite{TCPC} and Wang, Jacobson, Edwards and Clark~\cite{W1,W2} investigated the mechanism numerically. Steinhauer~\cite{S22} later concluded that the data supported stimulation but did not establish lasing. Leonhardt~\cite{Leo} questioned the evidence for entanglement in a different experiment by Steinhauer~\cite{S}, who replied in~\cite{Reply}.
+
+Isoard and Pavloff~\cite{IP} reproduced measured density correlations in a model with a nonthermal spectrum. Kolobov, Golubkov, Mu\~noz de Nova and Steinhauer~\cite{K} studied stationarity, and Keshet, Shemesh and Steinhauer~\cite{KS} varied the horizon fluctuations. Ciliberto, Balbinot, Fabbri and Pavloff~\cite{C} calculated how quantum fluctuations modify the flow itself. Our equation of state supplies the local sound speed. Establishing spontaneous emission requires a dynamical analysis of the fluctuations.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\interlinepenalty=10000
+\normalsize
+\setlength{\itemsep}{5pt}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+\bibitem{SA} E. Sparre Andersen, On the fluctuations of sums of random variables, \emph{Math. Scand.} \textbf{1} (1953), 263-285.
+\bibitem{Baj} Z. Bajnok, J. Balog, R. Miravitllas, D. le Plat and I. Vona, The complete trans-series for conserved charges in the Lieb-Liniger model, \emph{SciPost Phys.} \textbf{20} (2026), 096.
+\bibitem{Bal} R. Balbinot, A. Fabbri, S. Fagnocchi, A. Recati and I. Carusotto, Nonlocal density correlations as a signature of Hawking radiation from acoustic black holes, \emph{Phys. Rev. A} \textbf{78} (2008), 021603(R).
+\bibitem{Caz} M.A. Cazalilla, R. Citro, T. Giamarchi, E. Orignac and M. Rigol, One dimensional bosons: From condensed matter systems to ultracold gases, \emph{Rev. Mod. Phys.} \textbf{83} (2011), 1405-1466.
+\bibitem{C} G. Ciliberto, R. Balbinot, A. Fabbri and N. Pavloff, Quantum backreaction in an analog black hole, \emph{Phys. Rev. A} \textbf{112} (2025), 063323.
+\bibitem{Fang} B. Fang, A. Johnson, T. Roscilde and I. Bouchoule, Momentum-space correlations of a one-dimensional Bose gas, \emph{Phys. Rev. Lett.} \textbf{116} (2016), 050402.
+\bibitem{Gaudin} M. Gaudin, Boundary energy of a Bose gas in one dimension, \emph{Phys. Rev. A} \textbf{4} (1971), 386-394.
+\bibitem{H} S.W. Hawking, Particle creation by black holes, \emph{Commun. Math. Phys.} \textbf{43} (1975), 199-220.
+\bibitem{Hutson} V. Hutson, The circular plate condenser at small separations, \emph{Proc. Cambridge Philos. Soc.} \textbf{59} (1963), 211-224.
+\bibitem{IP} M. Isoard and N. Pavloff, Departing from thermality of analogue Hawking radiation in a Bose-Einstein condensate, \emph{Phys. Rev. Lett.} \textbf{124} (2020), 060401.
+\bibitem{KS} E. Keshet, I. Shemesh and J. Steinhauer, The ringdown-Hawking radiation connection in real and analogue black holes, arXiv:2407.00448 (2024).
+\bibitem{K} V.I. Kolobov, K. Golubkov, J.R. Mu\~noz de Nova and J. Steinhauer, Observation of stationary spontaneous Hawking radiation and the time evolution of an analogue black hole, \emph{Nature Phys.} \textbf{17} (2021), 362-367.
+\bibitem{KBI} V.E. Korepin, N.M. Bogoliubov and A.G. Izergin, \emph{Quantum inverse scattering method and correlation functions}, Cambridge University Press (1993).
+\bibitem{LHM} G. Lang, F. Hekking and A. Minguzzi, Ground-state energy and excitation spectrum of the Lieb-Liniger model: accurate analytical results and conjectures about the exact solution, \emph{SciPost Phys.} \textbf{3} (2017), 003.
+\bibitem{Leo} U. Leonhardt, Questioning the recent observation of quantum Hawking radiation, \emph{Ann. Phys. (Berlin)} \textbf{530} (2018), 1700114.
+\bibitem{Lieb} E.H. Lieb, Exact analysis of an interacting Bose gas. II. The excitation spectrum, \emph{Phys. Rev.} \textbf{130} (1963), 1616-1624.
+\bibitem{LL} E.H. Lieb and W. Liniger, Exact analysis of an interacting Bose gas. I. The general solution and the ground state, \emph{Phys. Rev.} \textbf{130} (1963), 1605-1616.
+\bibitem{Love} E.R. Love, The electrostatic field of two equal circular co-axial conducting disks, \emph{Quart. J. Mech. Appl. Math.} \textbf{2} (1949), 428-451.
+\bibitem{MR} M. Mari\~no and T. Reis, Exact perturbative results for the Lieb-Liniger and Gaudin-Yang models, \emph{J. Stat. Phys.} \textbf{177} (2019), 1148-1156.
+\bibitem{M} F. Michel, J.-F. Coupechoux and R. Parentani, Phonon spectrum and correlations in a transonic flow of an atomic Bose gas, \emph{Phys. Rev. D} \textbf{94} (2016), 084027.
+\bibitem{N} J.R. Mu\~noz de Nova, K. Golubkov, V.I. Kolobov and J. Steinhauer, Observation of thermal Hawking radiation and its temperature in an analogue black hole, \emph{Nature} \textbf{569} (2019), 688-691.
+\bibitem{O} M. Olshanii, Atomic scattering in the presence of an external confinement and a gas of impenetrable bosons, \emph{Phys. Rev. Lett.} \textbf{81} (1998), 938-941.
+\bibitem{Popov} V.N. Popov, Theory of one-dimensional Bose gas with point interaction, \emph{Theoret. Math. Phys.} \textbf{30} (1977), 222-226.
+\bibitem{Mom} Z. Ristivojevic, Exact results for the moments of the rapidity distribution in Galilean-invariant integrable models, \emph{Phys. Rev. Lett.} \textbf{130} (2023), 020401.
+\bibitem{Rist} Z. Ristivojevic, The Lieb-Liniger model, \emph{J. Phys. A} \textbf{59} (2026), 373001.
+\bibitem{SPR02} L. Salasnich, A. Parola and L. Reatto, Effective wave equations for the dynamics of cigar-shaped and disk-shaped Bose condensates, \emph{Phys. Rev. A} \textbf{65} (2002), 043614.
+\bibitem{SPR} L. Salasnich, A. Parola and L. Reatto, Transition from three dimensions to one dimension in Bose gases at zero temperature, \emph{Phys. Rev. A} \textbf{70} (2004), 013606.
+\bibitem{S14} J. Steinhauer, Observation of self-amplifying Hawking radiation in an analogue black-hole laser, \emph{Nature Phys.} \textbf{10} (2014), 864-869.
+\bibitem{S} J. Steinhauer, Observation of quantum Hawking radiation and its entanglement in an analogue black hole, \emph{Nature Phys.} \textbf{12} (2016), 959-965.
+\bibitem{Reply} J. Steinhauer, Response to version 2 of the note concerning the observation of quantum Hawking radiation and its entanglement in an analogue black hole, arXiv:1609.09017 (2016).
+\bibitem{S22} J. Steinhauer, Confirmation of stimulated Hawking radiation, but not of black hole lasing, \emph{Phys. Rev. D} \textbf{106} (2022), 102007.
+\bibitem{TCP} M. Tettamanti, S.L. Cacciatori and A. Parola, Quantum quenches, sonic horizons, and the Hawking radiation in a class of exactly solvable models, \emph{Phys. Rev. D} \textbf{99} (2019), 045014.
+\bibitem{TCPC} M. Tettamanti, S.L. Cacciatori, A. Parola and I. Carusotto, Numerical study of a recent black-hole lasing experiment, \emph{EPL} \textbf{114} (2016), 60011.
+\bibitem{TP} M. Tettamanti and A. Parola, Formation dynamics of black- and white-hole horizons in an analogue gravity model, \emph{Universe} \textbf{6} (2020), 105.
+\bibitem{TW} C.A. Tracy and H. Widom, On the ground state energy of the $\delta$-function Bose gas, \emph{J. Phys. A} \textbf{49} (2016), 294001.
+\bibitem{U} W.G. Unruh, Experimental black-hole evaporation?, \emph{Phys. Rev. Lett.} \textbf{46} (1981), 1351-1353.
+\bibitem{W1} Y.-H. Wang, T. Jacobson, M. Edwards and C.W. Clark, Mechanism of stimulated Hawking radiation in a laboratory Bose-Einstein condensate, \emph{Phys. Rev. A} \textbf{96} (2017), 023616.
+\bibitem{W2} Y.-H. Wang, T. Jacobson, M. Edwards and C.W. Clark, Induced density correlations in a sonic black hole condensate, \emph{SciPost Phys.} \textbf{3} (2017), 022.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,54 @@
+interval      coefficient margin (truncated)
+[  0,1/2]   0.2383498231
+[1/2,  1]   0.1018290848
+[  1,  2]   0.0248878757
+[  2,  4]   0.0126340026
+[  4,  8]   0.0063962072
+[  8, 16]   0.0032008351
+[ 16, 32]   0.0016045770
+[ 32, 52]   0.0011076515
+With the analytic error, 0.00119977 < D(52) < 0.00119981.
+All checks passed in 23.03 seconds.
+Curvature identities passed.
+Threshold identities passed. C_* = 7.06201152906452e-5
+v_* = 2.81787093, X_* = 63.04989817, C_* = 7.0620115291e-05
+Limiting gas parameter = 1.7872172
+f = 140 Hz, w0 = 3.6 micrometers
+  a_perp = 0.91144 micrometers, q = 3.38141e-05, delta = 0.128197
+  U0/h = 546.033 Hz, maximum force / weight = 0.0861137
+  frozen harmonic estimate for x at 70 Hz = 0.250
+  Formal weak coupling extrapolation
+    X_*/q^2 = 5.5143e+10, line density = 1.0404e+19 per meter
+    C_* q^3 = 2.7304e-18, depth in oscillator units = 1.8313e+17
+f = 130 Hz, w0 = 3.9 micrometers
+  a_perp = 0.94584 micrometers, q = 3.13988e-05, delta = 0.117636
+  U0/h = 552.553 Hz, maximum force / weight = 0.0804387
+n =  40     0.4130 < speed < 0.4230 mm/s
+n =  45     0.4320 < speed < 0.4420 mm/s
+n =  47     0.4390 < speed < 0.4490 mm/s
+n =  50     0.4490 < speed < 0.4590 mm/s
+n =  60     0.4790 < speed < 0.4890 mm/s
+n =  97     0.5590 < speed < 0.5697 mm/s
+n = 104     0.5706 < speed < 0.5820 mm/s
+All depths at fixed frequency, 40 <= n <= 60, stable points: speed < 0.541 mm/s.
+Numerical comparison in mm/s (Gauss-Legendre orders 14 and 19)
+  n   finite   harmonic  fixed LL  frozen MF  t_finite t_harmonic
+ 40  0.419987  0.459602  0.521314  0.522057   0.711000  0.839300
+ 45  0.438836  0.481443  0.552982  0.553725   0.695819  0.824121
+ 47  0.445871  0.489651  0.565154  0.565896   0.689972  0.818275
+ 50  0.455945  0.501460  0.582935  0.583677   0.681430  0.809733
+ 55  0.471590  0.519943  0.611423  0.612166   0.667765  0.796069
+ 60  0.485987  0.537115  0.638644  0.639386   0.654767  0.783071
+ 65  0.499304  0.553155  0.664752  0.665494   0.642383  0.770687
+ 70  0.511681  0.568207  0.689874  0.690616   0.630567  0.758871
+ 75  0.523229  0.582390  0.714113  0.714856   0.619276  0.747580
+ 80  0.534043  0.595801  0.737557  0.738300   0.608474  0.736777
+ 85  0.544203  0.608523  0.760280  0.761022   0.598125  0.726428
+ 90  0.553774  0.620626  0.782343  0.783085   0.588200  0.716502
+ 95  0.562814  0.632169  0.803801  0.804543   0.578670  0.706972
+ 97  0.566293  0.636642  0.812226  0.812968   0.574962  0.703264
+100  0.571374  0.643205  0.824702  0.825444   0.569509  0.697810
+104  0.577904  0.651699  0.841049  0.841791   0.562431  0.690732
+Approximate graphical readings in atoms per micrometer (arXiv:1510.00621v3)
+  entire blue segment (62 columns): min 43.37, mean 48.30, max 56.84
+  from -8 to -4 micrometers (30 columns): min 45.89, mean 46.98, max 48.21
